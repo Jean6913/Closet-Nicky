@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Tendencias - El Clóset de Nicky</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para el Blog */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .blog-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+        .blog-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .blog-content {
+            padding: 1.5rem;
+        }
+        .blog-date {
+            font-size: 0.85rem;
+            color: #ec4899;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .blog-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #1f2937;
+        }
+        .blog-excerpt {
+            font-size: 0.95rem;
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        .read-more {
+            color: #ec4899;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    </style>
+  <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="logo">
+                    <h1>El Clóset de <span class="text-pink">Nicky</span></h1>
+                </div>
+                <div class="nav-links desktop-nav">
+                    <a href="index.html">Home</a>
+                    <a href="hombres.html">Hombre</a>
+                    <a href="mujer.html">Mujer</a>
+                    <a href="zapatillas.html">Zapatillas</a>
+                    <a href="accesorios.html">Accesorios</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="ofertas.html">Ofertas</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section" style="margin-top: 64px;">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Street News</p>
+                <h2 class="section-title">Últimas <span class="text-pink">Tendencias</span></h2>
+                <p class="section-description">Descubre lo que se viene en el mundo del hype y la moda urbana.</p>
+            </div>
+
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500" alt="Tendencias Ropa" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date">25 ABRIL, 2026</span>
+                        <h3 class="blog-title">El regreso del Estilo Vintage 90s</h3>
+                        <p class="blog-excerpt">Las gorras trucker y los pantalones anchos están de vuelta. Te enseñamos cómo combinarlos para un look moderno.</p>
+                        <a href="#" class="read-more">Leer más <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500" alt="Zapatillas" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date">20 ABRIL, 2026</span>
+                        <h3 class="blog-title">Guía definitiva: Cuidado de Sneakers</h3>
+                        <p class="blog-excerpt">Mantén tus zapatillas como nuevas con estos trucos caseros y productos esenciales de limpieza urbana.</p>
+                        <a href="#" class="read-more">Leer más <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500" alt="Accesorios" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date">15 ABRIL, 2026</span>
+                        <h3 class="blog-title">Accesorios que elevan tu outfit</h3>
+                        <p class="blog-excerpt">Desde cadenas de acero hasta bolsos cruzados. Los detalles que marcan la diferencia en el street style.</p>
+                        <a href="#" class="read-more">Leer más <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 El Clóset de Nicky. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+  <script src="chatbot.js?v=4.1"></script>
+</body>
+</html>

@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Clóset de Nicky | Streetwear Urbano</title>
+  <meta name="description"
+    content="Streetwear auténtico para quienes no siguen tendencias — las crean. Marcas premium con estilo urbano único." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="chatbot.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <button class="nav-logo" onclick="showSection('home')" id="navLogoBtn">
+        <span class="logo-pink">EL CLÓSET</span>
+        <span class="logo-white">DE NICKY</span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="nav-link active" data-section="home"
+            onclick="showSection('home');closeMobileMenu();return false" id="navHome">Home</a></li>
+        <li><a href="#" class="nav-link" data-section="hombre"
+            onclick="showSection('hombre');closeMobileMenu();return false" id="navHombre">Hombre</a></li>
+        <li><a href="#" class="nav-link" data-section="mujer"
+            onclick="showSection('mujer');closeMobileMenu();return false" id="navMujer">Mujer</a></li>
+        <li><a href="#" class="nav-link" data-section="zapatillas"
+            onclick="showSection('zapatillas');closeMobileMenu();return false" id="navZapatillas">Zapatillas</a></li>
+        <li><a href="#" class="nav-link" data-section="accesorios"
+            onclick="showSection('accesorios');closeMobileMenu();return false" id="navAccesorios">Accesorios</a></li>
+        <li><a href="#" class="nav-link" data-section="ofertas"
+            onclick="showSection('ofertas');closeMobileMenu();return false" id="navOfertas">Ofertas</a></li>
+        <li><a href="#storytelling-marca" class="nav-link"
+            onclick="scrollToHomeSection('storytelling-marca');closeMobileMenu();return false">Historia</a></li>
+        <li><a href="#afiliados-club" class="nav-link"
+            onclick="scrollToHomeSection('afiliados-club');closeMobileMenu();return false">Comunidad</a></li>
+        <li><a href="#ubicacion-mapa" class="nav-link"
+            onclick="scrollToHomeSection('ubicacion-mapa');closeMobileMenu();return false">Ubicación</a></li>
+      </ul>
+      <div class="nav-icons">
+        <button class="icon-btn" aria-label="Buscar" id="btnBuscar" onclick="toggleSearch()">🔍</button>
+        <div class="profile-wrapper" id="profileWrapper" style="position:relative; display:flex; align-items:center;">
+          <a href="registro.php" class="icon-btn" aria-label="Perfil" id="btnPerfil"
+            style="display:flex;align-items:center;justify-content:center;text-decoration:none;">👤</a>
+          <!-- Menú Desplegable -->
+          <div class="profile-dropdown" id="profileDropdown">
+            <div class="profile-header">
+              <p class="profile-greeting">Hola,</p>
+              <p class="profile-name" id="profileName">Usuario</p>
+            </div>
+            <div class="dropdown-divider"></div>
+            <a href="historial.php" class="dropdown-item">
+              <i>📦</i> Mis Compras
+            </a>
+            <a href="seguimiento.php" class="dropdown-item">
+              <i>🚚</i> Rastrear Pedido
+            </a>
+            <a href="devolucion.php" class="dropdown-item">
+              <i>↩️</i> Devoluciones y Quejas
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="../includes/logout.php" class="dropdown-item">
+              <i>🚪</i> Cerrar sesión
+            </a>
+            <button onclick="confirmarBorrarCuenta()" class="dropdown-item danger-item">
+              <i>🗑️</i> Borrar mi cuenta
+            </button>
+          </div>
+        </div>
+        <button class="icon-btn cart-btn" onclick="toggleCart()" aria-label="Carrito" id="btnCarrito">
+          🛒<span class="cart-badge" id="cartBadge" style="display:none">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+    <!-- Barra de búsqueda desplegable -->
+    <div class="search-bar" id="searchBar" style="display:none;">
+      <div class="nav-container" style="height:50px; position:relative;">
+        <input type="text" id="searchInput" placeholder="Buscar productos…" class="search-input"
+          oninput="handleSearchInput(this.value)" autocomplete="off" />
+        <button class="icon-btn" onclick="toggleSearch()">✕</button>
+        <div id="searchSuggestions" class="search-suggestions"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== LAYOUT PRINCIPAL CON PUBLICIDAD ===== -->
+  <main class="main-layout">
+    <!-- PANEL DE PUBLICIDAD (IZQUIERDA) -->
+    <aside class="ad-panel" id="adPanel">
+      <div class="ad-slider" id="adSlider">
+        <!-- Ad 1: Descuento -->
+        <div class="ad-slide active">
+          <img src="img/ad_discount.png" alt="Descuento 20%" class="ad-img">
+          <div class="ad-overlay"></div>
+          <div class="ad-content">
+            <span class="ad-badge">CUPÓN FLASH</span>
+            <h3 class="ad-title">20% OFF</h3>
+            <p class="ad-desc">Usa el código <strong style="color:white;">NICKY20</strong> hoy.</p>
+            <button class="btn-primary btn-sm btn-full" onclick="copyToClipboard('NICKY20', this)" style="z-index:10;">Copiar Código</button>
+          </div>
+        </div>
+        <!-- Ad 2: Verano -->
+        <div class="ad-slide">
+          <img src="img/ad_summer.png" alt="Colección Verano" class="ad-img">
+          <div class="ad-overlay"></div>
+          <div class="ad-content">
+            <span class="ad-badge">NUEVO</span>
+            <h3 class="ad-title">VERANO '26</h3>
+            <p class="ad-desc">Refresca tu flow con lo nuevo.</p>
+            <button class="btn-primary btn-sm btn-full" onclick="showSection('hombre')" style="z-index:10;">Ver Colección</button>
+          </div>
+        </div>
+        <!-- Ad 3: Envío Gratis -->
+        <div class="ad-slide">
+          <img src="img/ad_shipping.png" alt="Envío Gratis" class="ad-img">
+          <div class="ad-overlay"></div>
+          <div class="ad-content">
+            <span class="ad-badge">PROMO</span>
+            <h3 class="ad-title">ENVÍO GRATIS</h3>
+            <p class="ad-desc">Por compras mayores a $50.</p>
+            <button class="btn-primary btn-sm btn-full" onclick="showSection('zapatillas')" style="z-index:10;">Comprar Ya</button>
+          </div>
+        </div>
+        <!-- Ad 4: Registro (CSS Only) -->
+        <div class="ad-slide ad-slide-dark">
+          <div class="ad-content" style="padding: 2rem 1.5rem; text-align: center; height:100%; display:flex; flex-direction:column; justify-content:center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">💎</div>
+            <h3 class="ad-title" style="font-size: 1.8rem;">ÚNETE AL CLÓSET</h3>
+            <p class="ad-desc">Regístrate y entérate antes que nadie de los drops exclusivos.</p>
+            <a href="registro.php" class="btn-primary btn-sm btn-full" style="margin-top: 1rem;">Crear Cuenta</a>
+          </div>
+        </div>
+      </div>
+      <!-- Indicadores -->
+      <div class="ad-indicators" id="adIndicators">
+        <span class="ad-dot active"></span>
+        <span class="ad-dot"></span>
+        <span class="ad-dot"></span>
+        <span class="ad-dot"></span>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL (DERECHA) -->
+    <div class="main-content">
+      <!-- ===== HOME ===== -->
+      <div id="section-home">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <span class="hero-badge">✦ Nueva Colección 2025</span>
+        <h1 class="hero-title">VISTE TU <span class="hero-accent">ACTITUD</span></h1>
+        <p class="hero-desc">Streetwear auténtico para quienes no siguen tendencias — las crean. Marcas premium con
+          estilo urbano único.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" id="heroShopBtn" onclick="showSection('zapatillas')">COMPRAR AHORA →</button>
+          <button class="btn-secondary" id="heroCatalogBtn" onclick="showSection('hombre')">VER CATÁLOGO</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-val">500+</span><span class="stat-label">Productos</span></div>
+          <div class="stat"><span class="stat-val">50K+</span><span class="stat-label">Clientes</span></div>
+          <div class="stat"><span class="stat-val">4.9★</span><span class="stat-label">Rating</span></div>
+        </div>
+      </div>
+      <div class="hero-models">
+        <img src="https://images.unsplash.com/photo-1767036840968-91dc63654cd7?w=400&h=900&fit=crop&auto=format"
+          alt="Modelo streetwear" class="model-img" />
+        <img src="https://images.unsplash.com/photo-1762666168682-8229f2a62305?w=400&h=900&fit=crop&auto=format"
+          alt="Modelo urbano" class="model-img model-img-2" />
+        <div class="models-fade"></div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS -->
+    <section class="section fade-up">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Lo más vendido</span>
+          <h2 class="section-title">Productos Destacados</h2>
+        </div>
+        <a href="#" class="see-all" id="seeAllFeatured" onclick="showSection('zapatillas');return false">Ver todos →</a>
+      </div>
+      <div class="products-grid" id="featuredGrid">
+        <div class="loading-spinner">Cargando productos…</div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="section fade-up">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Explora</span>
+          <h2 class="section-title">Categorías</h2>
+        </div>
+      </div>
+      <div class="categories-grid">
+        <button class="category-card" id="catZapatillas" onclick="showSection('zapatillas')">
+          <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?w=800&h=500&fit=crop&auto=format"
+            alt="Zapatillas" />
+          <div class="cat-overlay">
+            <h3 class="cat-name">ZAPATILLAS</h3>
+            <p class="cat-count">120+ modelos</p>
+          </div>
+        </button>
+        <button class="category-card" id="catHombre" onclick="showSection('hombre')">
+          <img src="https://images.unsplash.com/photo-1525199078165-69ce4f553361?w=800&h=500&fit=crop&auto=format"
+            alt="Hombre" />
+          <div class="cat-overlay">
+            <h3 class="cat-name">ROPA HOMBRE</h3>
+            <p class="cat-count">80+ prendas</p>
+          </div>
+        </button>
+        <button class="category-card" id="catAccesorios" onclick="showSection('accesorios')">
+          <img src="https://images.unsplash.com/photo-1773853430943-5826d01813ae?w=800&h=500&fit=crop&auto=format"
+            alt="Accesorios" />
+          <div class="cat-overlay">
+            <h3 class="cat-name">ACCESORIOS</h3>
+            <p class="cat-count">60+ artículos</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- BANNER PROMO -->
+    <section class="promo-banner fade-up">
+      <div class="promo-glow"></div>
+      <div class="promo-content">
+        <span class="promo-badge">⚡ Oferta Flash</span>
+        <h2 class="promo-title">HASTA <span class="promo-accent">40% OFF</span><br>EN TODA LA TIENDA</h2>
+        <p class="promo-desc">Usa el código <strong>NICKY40</strong> al finalizar tu compra</p>
+        <div class="countdown">
+          <div class="countdown-unit">
+            <div class="countdown-val" id="cdHours">05</div>
+            <div class="countdown-label">Horas</div>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-unit">
+            <div class="countdown-val" id="cdMinutes">47</div>
+            <div class="countdown-label">Min</div>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-unit">
+            <div class="countdown-val" id="cdSeconds">22</div>
+            <div class="countdown-label">Seg</div>
+          </div>
+        </div>
+        <button class="btn-primary" id="promoOfertasBtn" onclick="showSection('ofertas')">Ver Ofertas</button>
+      </div>
+    </section>
+
+    <!-- MARCAS -->
+    <section class="brands-section fade-up">
+      <p class="brands-label">Marcas Oficiales</p>
+      <div class="brands-list" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <div class="brand-item" onclick="showBrand('Nike')" style="cursor:pointer"><span class="brand-name">NIKE</span>
+        </div>
+        <div class="brand-item" onclick="showBrand('Adidas')" style="cursor:pointer"><span
+            class="brand-name">ADIDAS</span></div>
+        <div class="brand-item" onclick="showBrand('Puma')" style="cursor:pointer"><span class="brand-name">PUMA</span>
+        </div>
+        <div class="brand-item" onclick="showBrand('Vans')" style="cursor:pointer"><span class="brand-name">VANS</span>
+        </div>
+        <div class="brand-item" onclick="showBrand('New Balance')" style="cursor:pointer"><span class="brand-name">NEW
+            BALANCE</span></div>
+        <div class="brand-item" onclick="showBrand('Converse')" style="cursor:pointer"><span
+            class="brand-name">CONVERSE</span></div>
+        <div class="brand-item" onclick="showBrand('Jordan')" style="cursor:pointer"><span
+            class="brand-name">JORDAN</span></div>
+        <div class="brand-item" onclick="showBrand('Reebok')" style="cursor:pointer"><span
+            class="brand-name">REEBOK</span></div>
+        <div class="brand-item" onclick="showBrand('Tommy Hilfiger')" style="cursor:pointer"><span
+            class="brand-name">TOMMY HILFIGER</span></div>
+        <div class="brand-item" onclick="showBrand('Calvin Klein')" style="cursor:pointer"><span
+            class="brand-name">CALVIN KLEIN</span></div>
+        <div class="brand-item" onclick="showBrand('Levi\'s')" style="cursor:pointer"><span
+            class="brand-name">LEVI'S</span></div>
+        <div class="brand-item" onclick="showBrand('Under Armour')" style="cursor:pointer"><span class="brand-name">UNDER ARMOUR</span></div>
+      </div>
+    </section>
+
+    <!-- ===== STORYTELLING: NUESTRA HISTORIA Y 6 PILARES ===== -->
+    <section class="section story-section fade-up" id="storytelling-marca">
+      <div class="story-hero-card">
+        <div class="story-hero-text">
+          <span class="section-tag">✦ Nuestra Historia · Storytelling</span>
+          <h2 class="section-title">No seguimos tendencias.<br><span class="hero-accent">Las creamos desde el barrio.</span></h2>
+          <p class="story-lead">
+            <strong>El Clóset de Nicky</strong> nació en <strong>Las Cumbres, Panamá Norte</strong>, de una frustración real:
+            tener que elegir entre pagar precios inflados de boutiques inalcanzables o conformarse con ropa sin alma.
+            Empezamos seleccionando piezas urbanas auténticas para nuestra gente, entregando mano a mano en la estación del metro
+            y construyendo una comunidad que viste su actitud con orgullo.
+          </p>
+          <blockquote class="story-quote">
+            "No vendemos simple ropa; entregamos la llave de una comunidad real donde la calidad, el precio justo y tu identidad van primero."
+          </blockquote>
+          <div class="story-cta-row">
+            <button class="btn-primary btn-sm" onclick="playStorytellingVideo()">▶ Ver Video Storytelling</button>
+            <button class="btn-secondary btn-sm" onclick="showSection('zapatillas')">Explorar Colección →</button>
+            <button class="btn-secondary btn-sm" onclick="scrollToHomeSection('afiliados-club')">Únete al Clóset Crew</button>
+          </div>
+        </div>
+        <div class="story-hero-visual story-video-frame">
+          <div class="story-visual-badge">🎬 HISTORIA OFICIAL · PANAMÁ NORTE</div>
+          <video id="storytellingVideo" controls playsinline preload="metadata" poster="../assets/video_assets/scene1.jpg">
+            <source src="../assets/video_assets/el_closet_de_nicky_storytelling_selectivo.mp4" type="video/mp4" />
+            Tu navegador no soporta reproducción de video HTML5.
+          </video>
+        </div>
+      </div>
+
+      <div class="pillars-header">
+        <span class="section-tag">Nuestro Manifiesto</span>
+        <h3 class="pillars-heading">Los 6 Pilares de El Clóset de Nicky</h3>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <span class="pillar-num">01</span>
+          <div class="pillar-icon">🔥</div>
+          <h4>Ser Auténtico</h4>
+          <p>Una historia única nacida en Panamá Norte. No copiamos fórmulas genéricas: cada drop refleja calle, música y estilo propio.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">02</span>
+          <div class="pillar-icon">💯</div>
+          <h4>Ser Real</h4>
+          <p>Sin mentiras ni filtros engañosos. Fotos reales, stock verificado y prendas seleccionadas por su calidad tangible.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">03</span>
+          <div class="pillar-icon">⚖️</div>
+          <h4>Ser Coherente</h4>
+          <p>Calidad, precio justo e imagen urbana alineados. Streetwear premium sin sobreprecios absurdos que traicionen tu bolsillo.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">04</span>
+          <div class="pillar-icon">🎯</div>
+          <h4>Enfoque en Nuestra Gente</h4>
+          <p>Hablamos directo a jóvenes, skaters, estudiantes y creadores urbanos de Panamá que buscan identidad propia.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">05</span>
+          <div class="pillar-icon">🚀</div>
+          <h4>Ser Trascendente</h4>
+          <p>Más que vestir bien: impulsamos la cultura urbana local, la confianza en uno mismo y el emprendimiento juvenil.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">06</span>
+          <div class="pillar-icon">🗝️</div>
+          <h4>Crear Comunidad</h4>
+          <p>Cada compra es tu llave al <strong>Clóset Crew</strong>: acceso a drops exclusivos, stands pop-up, sorteos y recompensas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== MARKETING DIGITAL: LANZAMIENTOS, STAND, FLYERS Y EMAIL ===== -->
+    <section class="section eco-section fade-up" id="marketing-ecosistema">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Marketing Digital &amp; Activaciones</span>
+          <h2 class="section-title">Lanzamientos, Stand &amp; <span class="hero-accent">Flyers</span></h2>
+        </div>
+        <a href="blog.html" class="see-all">Ver Blog de Tendencias →</a>
+      </div>
+
+      <!-- Lanzamiento & Stand de Productos -->
+      <div class="launch-stand-grid">
+        <div class="eco-feature-card">
+          <div class="eco-pill">🚀 PRÓXIMO LANZAMIENTO (DROP)</div>
+          <h3>Colección "Panamá Norte Street '26"</h3>
+          <p>Edición limitada de hoodies heavyweight, gorras trucker y sneakers seleccionados. Lanzamiento simultáneo en Instagram Reels, TikTok y tienda web con acceso anticipado para suscriptores VIP.</p>
+          <ul class="eco-list">
+            <li>✅ Campaña multicanal en Instagram Ads &amp; TikTok</li>
+            <li>✅ Video comercial promocional y lookbook urbano</li>
+            <li>✅ Preventa exclusiva 24 horas antes del drop general</li>
+          </ul>
+          <div class="eco-btn-row">
+            <a href="../video-comercial.html" class="btn-primary btn-sm" target="_blank">🎬 Ver Video Comercial</a>
+            <button class="btn-secondary btn-sm" onclick="scrollToHomeSection('newsletter-vip')">Activar Alerta VIP</button>
+          </div>
+        </div>
+
+        <div class="eco-feature-card">
+          <div class="eco-pill">🎪 STAND DE PRODUCTOS POP-UP</div>
+          <h3>Stand Físico &amp; Experiencia QR</h3>
+          <p>Activación presencial en puntos clave de Las Cumbres y ferias juveniles. Exhibición real de zapatillas y outfits con integración digital instantánea.</p>
+          <ul class="eco-list">
+            <li>📱 Escaneo de código QR directo al catálogo y tallas</li>
+            <li>🎡 Ruleta física de cupones (NICKY15, NICKY20, ENVIOGRATIS)</li>
+            <li>🤝 Punto de prueba, entrega sin costo y fotos para el Crew</li>
+          </ul>
+          <div class="eco-btn-row">
+            <button class="btn-primary btn-sm" onclick="scrollToHomeSection('ubicacion-mapa')">📍 Ver Punto del Stand</button>
+            <button class="btn-secondary btn-sm" onclick="openNickyBotTopic('Lanzamientos y Stand')">🤖 Consultar al Bot</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Galería de Flyers y Volantes Digitales -->
+      <div class="flyers-block">
+        <div class="flyers-head">
+          <h4>📣 Flyers &amp; Volantes Promocionales Oficiales</h4>
+          <p>Material gráfico listo para compartir en redes, WhatsApp o imprimir para nuestro stand.</p>
+        </div>
+        <div class="flyers-grid">
+          <div class="flyer-card flyer-pink">
+            <span class="flyer-tag">FLYER OFICIAL · DROP FLASH</span>
+            <h5>HASTA 40% OFF EN STREETWEAR</h5>
+            <p>Hoodies, Zapatillas Nike/Adidas y Accesorios. ¡Stock limitado!</p>
+            <div class="flyer-code">CÓDIGO: <strong>NICKY40</strong></div>
+            <div class="flyer-actions">
+              <button class="btn-primary btn-sm" onclick="copyToClipboard('NICKY40', this)">Copiar Código</button>
+              <button class="btn-secondary btn-sm" onclick="openFlyerModal('drop')">Ver Flyer</button>
+            </div>
+          </div>
+
+          <div class="flyer-card flyer-dark">
+            <span class="flyer-tag">VOLANTE STAND POP-UP</span>
+            <h5>RETIRO GRATIS EN LAS CUMBRES</h5>
+            <p>Visítanos en Estación Metro Las Cumbres o pide delivery gratis desde $50.</p>
+            <div class="flyer-code">CÓDIGO: <strong>ENVIOGRATIS</strong></div>
+            <div class="flyer-actions">
+              <button class="btn-primary btn-sm" onclick="copyToClipboard('ENVIOGRATIS', this)">Copiar Código</button>
+              <button class="btn-secondary btn-sm" onclick="openFlyerModal('stand')">Ver Volante</button>
+            </div>
+          </div>
+
+          <div class="flyer-card flyer-gold">
+            <span class="flyer-tag">FLYER COMUNIDAD &amp; VIP</span>
+            <h5>20% OFF EN TU PRIMERA COMPRA</h5>
+            <p>Escanea, únete al Clóset Crew y acumula puntos desde tu primer pedido.</p>
+            <div class="flyer-code">CÓDIGO: <strong>NICKY20</strong></div>
+            <div class="flyer-actions">
+              <button class="btn-primary btn-sm" onclick="copyToClipboard('NICKY20', this)">Copiar Código</button>
+              <button class="btn-secondary btn-sm" onclick="openFlyerModal('crew')">Ver Flyer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email Marketing VIP -->
+      <div class="newsletter-box" id="newsletter-vip">
+        <div class="newsletter-info">
+          <span class="section-tag">Email Marketing Automatizado</span>
+          <h3>Recibe Drops y un Cupón de <span class="hero-accent">25% OFF</span> al instante</h3>
+          <p>Suscríbete a nuestro boletín semanal de lanzamientos, guías de estilo y preventas privadas. Cero spam, puro streetwear.</p>
+        </div>
+        <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+          <input type="email" id="newsletterEmail" placeholder="tu@correo.com" required aria-label="Correo electrónico para suscripción VIP" />
+          <button type="submit" class="btn-primary">Suscribirme →</button>
+        </form>
+        <div id="newsletterResult" class="newsletter-result" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- ===== AFILIACIÓN, PLATAFORMAS, PREMIOS Y CUPONES ===== -->
+    <section class="section fade-up" id="afiliados-club">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Fidelización &amp; Afiliados</span>
+          <h2 class="section-title">Premios, Cupones &amp; <span class="hero-accent">Nicky Crew</span></h2>
+        </div>
+      </div>
+
+      <!-- Premiaciones por Compra -->
+      <div class="rewards-panel">
+        <div class="rewards-top">
+          <div>
+            <h3>⭐ Programa de Premiaciones "Nicky Rewards"</h3>
+            <p>Mientras más compras y compartes tu estilo, más beneficios desbloqueas automáticamente.</p>
+          </div>
+          <a href="registro.php" class="btn-primary btn-sm">Activar Mi Cuenta VIP</a>
+        </div>
+        <div class="rewards-tiers">
+          <div class="tier-card">
+            <span class="tier-medal">🥉</span>
+            <h4>Nivel Bronce</h4>
+            <p class="tier-req">1ra Compra</p>
+            <p class="tier-perk">Cupón 10% OFF (<strong>NICKY10</strong>) + bienvenida al Crew.</p>
+          </div>
+          <div class="tier-card">
+            <span class="tier-medal">🥈</span>
+            <h4>Nivel Plata</h4>
+            <p class="tier-req">3+ Compras</p>
+            <p class="tier-perk">Envío gratis permanente en ciudad + 15% OFF (<strong>NICKY15</strong>).</p>
+          </div>
+          <div class="tier-card">
+            <span class="tier-medal">🥇</span>
+            <h4>Nivel Oro</h4>
+            <p class="tier-req">5+ Compras</p>
+            <p class="tier-perk">20% OFF fijo + acceso anticipado a Drops y sorteos.</p>
+          </div>
+          <div class="tier-card tier-vip">
+            <span class="tier-medal">💎</span>
+            <h4>Nivel VIP Crew</h4>
+            <p class="tier-req">10+ Compras</p>
+            <p class="tier-perk">Cupón <strong>CLIENTEVIP</strong> (30% OFF) + regalo de cumpleaños.</p>
+          </div>
+        </div>
+
+        <div class="coupons-strip">
+          <span class="coupons-label">🎟️ Cupones rápidos listos para usar:</span>
+          <button class="coupon-pill" onclick="copyToClipboard('NICKY20', this)">NICKY20 · 20% OFF</button>
+          <button class="coupon-pill" onclick="copyToClipboard('NICKY40', this)">NICKY40 · 40% FLASH</button>
+          <button class="coupon-pill" onclick="copyToClipboard('BIENVENIDO25', this)">BIENVENIDO25 · 25% VIP</button>
+          <button class="coupon-pill" onclick="copyToClipboard('ENVIOGRATIS', this)">ENVIOGRATIS · Envío $0</button>
+          <button class="coupon-pill" onclick="copyToClipboard('NIKE15', this)">NIKE15 · 15% Nike</button>
+          <button class="coupon-pill" onclick="copyToClipboard('ADIDAS20', this)">ADIDAS20 · 20% Adidas</button>
+        </div>
+      </div>
+
+      <!-- Marketing de Afiliación & Plataformas Conectoras -->
+      <div class="affiliate-grid">
+        <div class="affiliate-info-card">
+          <span class="section-tag">Marketing de Afiliación</span>
+          <h3>Gana el <span class="hero-accent">10% de Comisión</span> con el Nicky Crew</h3>
+          <p>Si creas contenido, eres estudiante o recomiendas moda a tus amigos, conecta tus redes y monetiza cada venta referida con pagos quincenales por Yappy.</p>
+          <div class="platforms-wrap">
+            <h5>🔗 Plataformas que Conectan nuestro Ecosistema:</h5>
+            <div class="platform-badges">
+              <span class="platform-badge">📸 Instagram Shopping</span>
+              <span class="platform-badge">🎵 TikTok Shop &amp; Reels</span>
+              <span class="platform-badge">💬 WhatsApp Business</span>
+              <span class="platform-badge">🔗 Linktree / Bio-Links</span>
+              <span class="platform-badge">🛒 Tienda Web + Yappy</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="affiliate-form-card" onsubmit="handleAffiliateSubmit(event)">
+          <h4>🤝 Regístrate como Afiliado / Embajador</h4>
+          <p>Genera tu código de embajador al instante y empieza a compartir.</p>
+          <input type="text" id="affName" placeholder="Tu nombre o apodo *" required />
+          <input type="text" id="affSocial" placeholder="Tu @Instagram o @TikTok *" required />
+          <input type="tel" id="affPhone" placeholder="WhatsApp / Yappy (ej. 6000-0000) *" required />
+          <button type="submit" class="btn-primary btn-full btn-sm">Generar Mi Código de Afiliado →</button>
+          <div id="affiliateResult" class="affiliate-result" style="display:none;"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== HABILIDADES DIGITALES & IA ===== -->
+    <section class="section fade-up" id="habilidades-ia">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Tecnología, Habilidades Digitales &amp; IA</span>
+          <h2 class="section-title">Ecosistema Impulsado por <span class="hero-accent">Inteligencia Artificial</span></h2>
+        </div>
+      </div>
+      <div class="skills-ai-grid">
+        <div class="skill-card">
+          <div class="skill-icon">🎨</div>
+          <h4>Diseño Web UX/UI</h4>
+          <p>Tienda responsive en HTML5, CSS3, JS y PHP/MySQL con catálogo dinámico, checkout de 3 pasos, factura PDF y rastreo.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📱</div>
+          <h4>Gestión de Redes Sociales</h4>
+          <p>Estrategia de contenido en Instagram, TikTok y Facebook con calendario de drops, sorteos y flyers promocionales.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📊</div>
+          <h4>Análisis de Datos</h4>
+          <p>Seguimiento de pedidos, cupones más usados, tallas más demandadas y panel administrativo en tiempo real.</p>
+        </div>
+        <div class="skill-card skill-card-ai">
+          <div class="skill-icon">🤖</div>
+          <h4>IA Generativa &amp; Automatización</h4>
+          <p><strong>Nicky Bot 24/7</strong> para atención instantánea al cliente, generación creativa de campañas, copys y respuestas inteligentes.</p>
+          <button class="btn-primary btn-sm" style="margin-top:0.75rem;" onclick="openNickyBotTopic('Hola')">Probar Nicky Bot 💬</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MAPA DE LOCALIZACIÓN, CONTACTO Y REDES ===== -->
+    <section class="section fade-up" id="ubicacion-mapa">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Encuéntranos en Panamá Norte</span>
+          <h2 class="section-title">Mapa de <span class="hero-accent">Ubicación</span> &amp; Contacto</h2>
+        </div>
+      </div>
+
+      <div class="location-grid">
+        <div class="map-frame-wrap">
+          <iframe
+            title="Mapa de ubicación El Clóset de Nicky - Las Cumbres, Panamá Norte"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-79.5385%2C9.0835%2C-79.5225%2C9.0940&amp;layer=mapnik&amp;marker=9.0887%2C-79.5305"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="map-overlay-bar">
+            <span>📍 Estación del Metro Las Cumbres, Panamá Norte</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Estacion+del+Metro+Las+Cumbres+Panama" target="_blank" rel="noopener" class="map-link-btn">Abrir en Google Maps ↗</a>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <span class="eco-pill">PUNTO FÍSICO Y RETIRO GRATIS</span>
+          <h3>Visítanos o Escríbenos Directo</h3>
+          <p class="contact-sub">Retira tus compras sin costo en nuestro punto de entrega o coordina envíos express a todo Panamá.</p>
+
+          <ul class="contact-details-list">
+            <li><span>📍</span><div><strong>Dirección:</strong> Estación del Metro Las Cumbres, Panamá Norte</div></li>
+            <li><span>⏰</span><div><strong>Horario:</strong> Lunes a Viernes 9:00 AM – 7:00 PM · Sábado 9:00 AM – 5:00 PM</div></li>
+            <li><span>📱</span><div><strong>WhatsApp &amp; Yappy:</strong> +507 6000-0000</div></li>
+            <li><span>✉️</span><div><strong>Correo:</strong> info@elclosetdenicky.com</div></li>
+          </ul>
+
+          <div class="contact-social-box">
+            <p>Síguenos en nuestras redes oficiales:</p>
+            <div class="contact-social-btns">
+              <a href="https://www.instagram.com/elclosetdenicki" target="_blank" rel="noopener" class="social-pill">📸 @elclosetdenicki</a>
+              <a href="https://www.facebook.com/El%20closet%20de%20Nicki" target="_blank" rel="noopener" class="social-pill">👍 El Closet de Nicki</a>
+              <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="social-pill">🎵 @elclosetdenicky</a>
+              <a href="https://wa.me/50760000000" target="_blank" rel="noopener" class="social-pill social-pill-wa">💬 WhatsApp Directo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /section-home -->
+
+  <!-- ===== CATÁLOGO ===== -->
+  <div id="section-catalog" style="display:none">
+    <section class="catalog-section fade-up">
+      <h2 class="catalog-title" id="catalogTitle">Zapatillas</h2>
+      <p class="catalog-count" id="catalogCount">0 productos</p>
+      <!-- Filtros -->
+      <div class="catalog-filters" id="catalogFilters">
+        <button class="filter-btn active" id="filterAll" onclick="setCatalogFilter('all')">Todos</button>
+        <button class="filter-btn" id="filterOfertas" onclick="setCatalogFilter('oferta')">Ofertas</button>
+        <div class="filter-sort">
+          <select id="sortSelect" onchange="sortCatalog(this.value)" class="sort-select">
+            <option value="default">Ordenar por</option>
+            <option value="price-asc">Precio: Menor a Mayor</option>
+            <option value="price-desc">Precio: Mayor a Menor</option>
+            <option value="rating">Mejor Valorados</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-grid" id="catalogGrid">
+        <div class="loading-spinner">Cargando productos…</div>
+      </div>
+    </section>
+  </div>
+  </main>
+
+  <!-- ===== CARRITO ===== -->
+  <div class="cart-backdrop" id="cartBackdrop" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <div class="cart-header-left">
+        <span style="color:#ff2d78;font-size:1.2rem">🛍</span>
+        <h2 class="cart-title">Mi Carrito</h2>
+        <span class="cart-count-badge" id="cartCountBadge" style="display:none">0</span>
+      </div>
+      <button class="icon-btn" onclick="toggleCart()" id="closeCartBtn">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <div style="font-size:3rem">🛍</div>
+        <p>Tu carrito está vacío</p>
+        <button class="btn-primary btn-sm" onclick="toggleCart()" id="keepShoppingBtn">Seguir comprando</button>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-row"><span class="cart-row-label">Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+      <div class="cart-row"><span class="cart-row-label">Envío</span><span class="free-ship">GRATIS</span></div>
+      <div class="cart-row cart-total-row"><span>Total</span><span class="cart-total" id="cartTotal">$0.00</span></div>
+      <button class="btn-primary btn-full" id="checkoutBtn" onclick="window.location.href='carrito.html'">Finalizar
+        Compra →</button>
+    </div>
+  </aside>
+
+  <!-- ===== PASARELA DE PAGO ===== -->
+  <div class="modal-backdrop" id="payBackdrop" onclick="closePayment()"></div>
+  <div class="modal-overlay" id="payOverlay" style="z-index:400;">
+    <div class="modal-inner pay-modal">
+      <button class="modal-close" onclick="closePayment()">✕</button>
+
+      <!-- PASO 1: ENVÍO -->
+      <div id="payStep1" class="pay-step">
+        <div class="pay-header">
+          <div class="pay-steps-ind"><span class="sdot active">1</span><span class="sline"></span><span
+              class="sdot">2</span><span class="sline"></span><span class="sdot">3</span></div>
+          <h2 class="pay-title">Datos de <span style="color:var(--pink)">Envío</span></h2>
+          <p class="pay-subtitle">¿A dónde enviamos tu pedido?</p>
+        </div>
+        <div class="pay-body">
+          <div class="pay-form-row">
+            <div class="pay-form-group"><label>Nombre completo *</label><input type="text" id="payNombre"
+                placeholder="Nombre y apellido" /></div>
+            <div class="pay-form-group"><label>WhatsApp / Teléfono *</label><input type="tel" id="payTelefono"
+                placeholder="6000-0000" /></div>
+          </div>
+          <div class="pay-form-group"><label>Correo Electrónico (para recibir tu factura)</label><input type="email" id="payCorreo"
+              placeholder="tu@correo.com" /></div>
+          <div class="pay-form-row">
+            <div class="pay-form-group"><label>Provincia</label><select id="payProvincia">
+                <option>Panamá</option>
+                <option>Panamá Oeste</option>
+                <option>Chiriquí</option>
+                <option>Colón</option>
+                <option>Coclé</option>
+                <option>Veraguas</option>
+                <option>Herrera / Los Santos</option>
+              </select></div>
+            <div class="pay-form-group"><label>Distrito *</label><input type="text" id="payDistrito"
+                placeholder="Ej. Las Cumbres" /></div>
+          </div>
+          <div class="pay-form-group"><label>Dirección exacta *</label><textarea id="payDireccion" rows="2"
+              placeholder="Casa, edificio, referencias…"></textarea></div>
+          <div class="pay-form-group"><label>Método de envío</label>
+            <select id="payEnvio">
+              <option value="0">Retiro en estación del Metro — GRATIS</option>
+              <option value="3.50">Mensajería Express (Ciudad) — $3.50</option>
+              <option value="6.50">Uno Express (Interior) — $6.50</option>
+            </select>
+          </div>
+          <div class="pay-summary-mini" id="paySummaryMini"></div>
+        </div>
+        <div class="pay-footer"><button class="btn-primary btn-full" onclick="goToPayStep(2)">Continuar →</button></div>
+      </div>
+
+      <!-- PASO 2: PAGO -->
+      <div id="payStep2" class="pay-step" style="display:none">
+        <div class="pay-header">
+          <div class="pay-steps-ind"><span class="sdot done">✓</span><span class="sline active"></span><span
+              class="sdot active">2</span><span class="sline"></span><span class="sdot">3</span></div>
+          <h2 class="pay-title">Método de <span style="color:var(--pink)">Pago</span></h2>
+          <p class="pay-subtitle">Elige cómo quieres pagar</p>
+        </div>
+        <div class="pay-body">
+          <div class="pay-methods">
+            <label class="pay-method-card active" id="pm-yappy">
+              <input type="radio" name="metodoPago" value="yappy" checked onchange="togglePayMethod('yappy')" />
+              <span class="pm-icon">💚</span>
+              <div><span class="pm-name">Yappy</span><span class="pm-desc">Banco General · Instantáneo</span></div><span
+                class="pm-check">✓</span>
+            </label>
+            <label class="pay-method-card" id="pm-tarjeta">
+              <input type="radio" name="metodoPago" value="tarjeta" onchange="togglePayMethod('tarjeta')" />
+              <span class="pm-icon">💳</span>
+              <div><span class="pm-name">Tarjeta</span><span class="pm-desc">Visa · Mastercard</span></div><span
+                class="pm-check">✓</span>
+            </label>
+            <label class="pay-method-card" id="pm-efectivo">
+              <input type="radio" name="metodoPago" value="efectivo" onchange="togglePayMethod('efectivo')" />
+              <span class="pm-icon">💵</span>
+              <div><span class="pm-name">Efectivo</span><span class="pm-desc">En metro o local</span></div><span
+                class="pm-check">✓</span>
+            </label>
+          </div>
+          <div id="payCardFields" style="display:none" class="pay-card-section">
+            <div class="card-preview">
+              <div class="card-preview-top"><span class="card-chip">▬▬</span><span id="cardBrandIcon">VISA</span></div>
+              <div class="card-num-preview" id="cardNumPreview">•••• •••• •••• ••••</div>
+              <div class="card-preview-bot">
+                <div><span class="card-label">TITULAR</span><br><span id="cardHolderPreview">NOMBRE APELLIDO</span>
+                </div>
+                <div><span class="card-label">VENCE</span><br><span id="cardExpPreview">MM/AA</span></div>
+              </div>
+            </div>
+            <div class="pay-form-row">
+              <div class="pay-form-group" style="grid-column:1/-1"><label>Número de tarjeta</label><input type="text"
+                  id="cardNum" placeholder="•••• •••• •••• ••••" maxlength="19" oninput="formatCard(this)" /></div>
+            </div>
+            <div class="pay-form-row">
+              <div class="pay-form-group"><label>Titular</label><input type="text" id="cardHolder"
+                  placeholder="Como en la tarjeta"
+                  oninput="document.getElementById('cardHolderPreview').textContent=this.value.toUpperCase()||'NOMBRE APELLIDO'" />
+              </div>
+              <div class="pay-form-group"><label>Vencimiento</label><input type="text" id="cardExp" placeholder="MM/AA"
+                  maxlength="5" oninput="formatExp(this)" /></div>
+              <div class="pay-form-group"><label>CVV</label><input type="password" id="cardCvv" placeholder="•••"
+                  maxlength="3" /></div>
+            </div>
+            <p class="pay-secure-note">🔒 Tus datos viajan encriptados y no se almacenan.</p>
+          </div>
+          <div id="payYappyInfo" class="yappy-info">
+            <div class="yappy-logo">💚 <strong>Yappy</strong></div>
+            <p>Al confirmar te mostraremos el número de Yappy para realizar la transferencia. Tu pedido se procesa al
+              recibir el comprobante.</p>
+            <div class="yappy-number">📱 <strong>6000-0000</strong> — Banco General</div>
+          </div>
+          <div id="payEfectivoInfo" style="display:none" class="yappy-info">
+            <p>💵 Paga en efectivo al retirar tu pedido en la <strong>Estación del Metro Las Cumbres</strong> o en
+              tienda.</p>
+          </div>
+        </div>
+        <div class="pay-footer" style="display:flex;gap:.75rem;">
+          <button class="btn-secondary" onclick="goToPayStep(1)" style="flex:1">← Volver</button>
+          <button class="btn-primary" onclick="goToPayStep(3)" style="flex:2">Revisar pedido →</button>
+        </div>
+      </div>
+
+      <!-- PASO 3: CONFIRMAR -->
+      <div id="payStep3" class="pay-step" style="display:none">
+        <div class="pay-header">
+          <div class="pay-steps-ind"><span class="sdot done">✓</span><span class="sline active"></span><span
+              class="sdot done">✓</span><span class="sline active"></span><span class="sdot active">3</span></div>
+          <h2 class="pay-title">Confirmar <span style="color:var(--pink)">Pedido</span></h2>
+          <p class="pay-subtitle">Revisa antes de pagar</p>
+        </div>
+        <div class="pay-body">
+          <div class="confirm-section">
+            <h4 class="confirm-label">🛍 Productos</h4>
+            <div id="confirmItems"></div>
+          </div>
+          <div class="confirm-section">
+            <h4 class="confirm-label">📦 Envío</h4>
+            <p id="confirmEnvio" class="confirm-text"></p>
+          </div>
+          <div class="confirm-section">
+            <h4 class="confirm-label">💳 Pago</h4>
+            <p id="confirmPago" class="confirm-text"></p>
+          </div>
+          <div class="confirm-section">
+            <h4 class="confirm-label">📍 Dirección</h4>
+            <p id="confirmDireccion" class="confirm-text"></p>
+          </div>
+          <div class="discount-row">
+            <input type="text" id="discountCode" placeholder="Código de descuento (ej. NICKY40)"
+              class="discount-input" />
+            <button class="btn-primary btn-sm" onclick="applyDiscount()">Aplicar</button>
+          </div>
+          <p class="discount-msg" id="discountMsg"></p>
+          <div class="pay-total-box">
+            <div class="pay-total-row"><span>Subtotal</span><span id="confirmSubtotal">$0.00</span></div>
+            <div class="pay-total-row"><span>Envío</span><span id="confirmShip">$0.00</span></div>
+            <div class="pay-total-row" id="discountLine" style="display:none"><span>Descuento</span><span
+                id="confirmDiscount" style="color:#4ade80">-$0.00</span></div>
+            <div class="pay-total-row pay-grand-total"><span>TOTAL</span><span id="confirmTotal"
+                style="color:var(--pink)">$0.00</span></div>
+          </div>
+        </div>
+        <div class="pay-footer" style="display:flex;gap:.75rem;">
+          <button class="btn-secondary" onclick="goToPayStep(2)" style="flex:1">← Volver</button>
+          <button class="btn-primary" onclick="submitOrder()" id="submitOrderBtn" style="flex:2">✅ Pagar Ahora</button>
+        </div>
+      </div>
+
+      <!-- PASO 4: ÉXITO -->
+      <div id="payStep4" class="pay-step pay-success" style="display:none">
+        <div class="success-icon">🎉</div>
+        <h2 class="pay-title" style="text-align:center">¡Pedido Confirmado!</h2>
+        <p class="pay-subtitle" style="text-align:center">Gracias por tu compra. Recibirás una confirmación pronto.</p>
+        <div class="success-details" id="successDetails"></div>
+        <button class="btn-primary btn-full" onclick="closePayment();window.location.reload()">Volver a la
+          Tienda</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL PRODUCTO ===== -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()"></div>
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-inner">
+      <button class="modal-close" onclick="closeModal()" id="closeModalBtn">✕</button>
+      <div class="modal-grid">
+        <div class="modal-image-wrap">
+          <img id="modalImage" src="" alt="" class="modal-image" />
+          <span class="modal-badge" id="modalBadge" style="display:none"></span>
+        </div>
+        <div class="modal-info">
+          <p class="modal-category" id="modalCategory"></p>
+          <h2 class="modal-name" id="modalName"></h2>
+          <div class="modal-rating" id="modalRating"></div>
+          <div class="modal-price-row">
+            <span class="modal-price" id="modalPrice"></span>
+            <span class="modal-original" id="modalOriginal" style="display:none"></span>
+            <span class="modal-discount" id="modalDiscount" style="display:none"></span>
+          </div>
+          <div class="modal-sizes">
+            <div class="size-header">
+              <span>Selecciona tu talla</span>
+              <span class="size-error" id="sizeError" style="display:none">⚠ Elige una talla</span>
+            </div>
+            <div class="sizes-wrap" id="sizesWrap"></div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-primary btn-flex" id="addToCartModalBtn" onclick="addToCartFromModal()">🛒 Añadir al
+              Carrito</button>
+            <button class="wishlist-btn" id="wishlistBtn" onclick="toggleWishlist()">♡</button>
+          </div>
+          <a id="modalProductLink" href="#" class="modal-detail-link" style="display:none;">Ver detalle completo →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL FLYER PROMOCIONAL ===== -->
+  <div class="modal-backdrop" id="flyerBackdrop" onclick="closeFlyerModal()"></div>
+  <div class="modal-overlay" id="flyerOverlay" style="z-index:450;">
+    <div class="modal-inner flyer-modal-inner">
+      <button class="modal-close" onclick="closeFlyerModal()">✕</button>
+      <div id="flyerModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer fade-up">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo"><span class="logo-pink">EL CLÓSET </span><span class="logo-white">DE NICKY</span>
+          </div>
+          <p class="footer-desc">Streetwear auténtico para mentes libres. Moda urbana premium con personalidad.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/elclosetdenicki" class="social-btn" target="_blank" rel="noopener">IG</a>
+            <a href="https://www.facebook.com/El%20closet%20de%20Nicki" class="social-btn" target="_blank"
+              rel="noopener">FB</a>
+            <a href="#" class="social-btn">TW</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Tienda</h4>
+          <ul class="footer-list">
+            <li><a href="#" onclick="showSection('hombre');return false">Hombre</a></li>
+            <li><a href="#" onclick="showSection('mujer');return false">Mujer</a></li>
+            <li><a href="#" onclick="showSection('zapatillas');return false">Zapatillas</a></li>
+            <li><a href="#" onclick="showSection('accesorios');return false">Accesorios</a></li>
+            <li><a href="#" onclick="showSection('ofertas');return false">Ofertas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Información</h4>
+          <ul class="footer-list">
+            <li><a href="#storytelling-marca" onclick="scrollToHomeSection('storytelling-marca');return false">Nuestra Historia</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="envios.html">Envíos y Devoluciones</a></li>
+            <li><a href="legal.html">Privacidad y Ley 81</a></li>
+            <li><a href="#afiliados-club" onclick="scrollToHomeSection('afiliados-club');return false">Afiliados y Premios</a></li>
+            <li><a href="#ubicacion-mapa" onclick="scrollToHomeSection('ubicacion-mapa');return false">Ubicación y Mapa</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Contacto</h4>
+          <ul class="footer-contact">
+            <li><span class="contact-icon">📞</span> +507 6000-0000</li>
+            <li><span class="contact-icon">✉️</span> info@elclosetdenicky.com</li>
+            <li><span class="contact-icon">📍</span> Panamá Norte, Las Cumbres</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 El Clóset de Nicky. Todos los derechos reservados.</p>
+        <div class="payment-methods">
+          <span>Visa</span><span>Mastercard</span><span>Yappy</span><span>PayPal</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== PRUEBA SOCIAL POPUP ===== -->
+  <div id="socialProofPopup" class="social-proof-popup">
+    <div class="social-proof-icon">🛍️</div>
+    <div>
+      <p class="social-proof-text">
+        <strong id="spName">Carlos de Panamá</strong> acaba de comprar:<br>
+        <span id="spProduct">Zapatillas Nike Air</span>
+      </p>
+      <span class="social-proof-time" id="spTime">Hace 2 min</span>
+    </div>
+  </div>
+
+  <script src="script.js?v=2.8"></script>
+  <script src="chatbot.js?v=4.1"></script>
+</body>
+
+</html>

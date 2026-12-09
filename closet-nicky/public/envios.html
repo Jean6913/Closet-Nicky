@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Envíos y Devoluciones - El Clóset de Nicky</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Sincronización de colores con el resto del sitio */
+        body {
+            background-color: #1a1a1a; /* Fondo oscuro igual al footer */
+            color: #ffffff; /* Letras blancas para máximo contraste */
+            font-family: sans-serif;
+        }
+        
+        .info-card {
+            background: #252525; /* Un gris ligeramente más claro que el fondo para que se note la tarjeta */
+            padding: 30px; 
+            border-radius: 15px; 
+            border: 1px solid #333;
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: #e91e63; /* Brillo rosa al pasar el mouse */
+        }
+
+        .info-card h3 {
+            color: #e91e63; /* Rosa Nicky para títulos principales */
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-card h4 {
+            color: #ffffff; 
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .info-card p, .info-card li {
+            color: #bbbbbb; /* Gris claro para que no canse la vista pero sea legible */
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .text-pink {
+            color: #e91e63;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-description {
+            color: #888;
+            margin-bottom: 40px;
+        }
+
+        /* Ajuste para los iconos de la navbar en esta página */
+        .icon-btn {
+            color: white !important;
+        }
+    </style>
+  <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="logo">
+                    <h1>El Clóset de <span class="text-pink">Nicky</span></h1>
+                </div>
+                <div class="nav-links desktop-nav">
+                    <a href="index.html">Home</a>
+                    <a href="hombres.html">Hombre</a>
+                    <a href="mujer.html">Mujer</a>
+                    <a href="zapatillas.html">Zapatillas</a>
+                    <a href="ofertas.html">Ofertas</a>
+                </div>
+                <div class="nav-icons">
+                    <a href="login.html" class="icon-btn"><i class="fas fa-user"></i></a>
+                    <a href="carrito.html" class="icon-btn cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section" style="padding-top: 140px; padding-bottom: 80px;">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <h2 class="section-title">Envíos <span class="text-pink">&</span> Devoluciones</h2>
+                <p class="section-description">Información oficial para tus compras en Panamá Norte y todo el país.</p>
+            </div>
+
+            <div class="info-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-truck-fast"></i> Métodos de Envío</h3>
+                    
+                    <div style="margin-bottom: 25px;">
+                        <h4>📍 Ciudad de Panamá</h4>
+                        <p>Mensajería motorizada express para Ciudad de Panamá y San Miguelito. Entrega en 24h. Tarifa fija: $3.50.</p>
+                    </div>
+
+                    <div style="margin-bottom: 25px;">
+                        <h4>📦 Encomiendas al Interior</h4>
+                        <p>Envíos por <strong>Uno Express</strong> o <strong>Servientrega</strong>. Recibe en 24-48 horas en cualquier provincia del país.</p>
+                    </div>
+
+                    <div>
+                        <h4>🚉 Puntos de Entrega</h4>
+                        <p>Retiros gratuitos en estaciones del Metro (Línea 1 y 2) bajo coordinación previa vía WhatsApp.</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-box-open"></i> Cambios y Devoluciones</h3>
+                    <p style="margin-bottom: 20px;">Nos aseguramos de que tu experiencia sea la mejor:</p>
+                    
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 12px;"><i class="fas fa-check text-pink"></i> <strong>Plazo:</strong> Tienes 7 días para realizar cambios de talla o modelo.</li>
+                        <li style="margin-bottom: 12px;"><i class="fas fa-check text-pink"></i> <strong>Estado:</strong> Las piezas deben conservar etiquetas y empaque original.</li>
+                        <li style="margin-bottom: 12px;"><i class="fas fa-check text-pink"></i> <strong>Exclusiones:</strong> Accesorios y ropa interior no aplican para cambios por higiene.</li>
+                        <li style="margin-bottom: 12px;"><i class="fas fa-check text-pink"></i> <strong>Defectos:</strong> Si el producto tiene falla de fábrica, el cambio no tiene costo de envío.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="border-top: 1px solid #333;">
+        <div class="container" style="text-align: center; padding: 40px 0;">
+            <p style="color: #888;">&copy; 2026 El Clóset de Nicky. Las Cumbres, Panamá Norte.</p>
+            <div style="margin-top: 15px;">
+                <a href="index.html" style="color: #e91e63; text-decoration: none; font-weight: bold;">← VOLVER AL INICIO</a>
+            </div>
+        </div>
+    </footer>
+  <script src="chatbot.js?v=4.1"></script>
+</body>
+</html>

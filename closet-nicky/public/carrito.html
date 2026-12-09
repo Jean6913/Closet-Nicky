@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - El Clóset de Nicky</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #121212; color: #fff; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+        .checkout-wrapper { max-width: 1200px; margin: 80px auto; padding: 20px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; }
+        
+        /* Progress Bar */
+        .progress-bar { display: flex; justify-content: space-between; margin-bottom: 30px; position: relative; }
+        .progress-bar::before { content: ''; position: absolute; top: 15px; left: 0; right: 0; height: 2px; background: #333; z-index: 1; }
+        .step { position: relative; z-index: 2; text-align: center; width: 33.33%; color: #666; font-weight: bold; }
+        .step .circle { width: 32px; height: 32px; border-radius: 50%; background: #333; color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 14px; transition: 0.3s; }
+        .step.active { color: #ff007f; }
+        .step.active .circle { background: #ff007f; box-shadow: 0 0 10px rgba(255,0,127,0.5); }
+        .step.completed .circle { background: #ff007f; color: #121212; }
+
+        /* Sections */
+        .checkout-section { background: #1e1e1e; padding: 30px; border-radius: 12px; border: 1px solid #333; display: none; }
+        .checkout-section.active { display: block; animation: fadeIn 0.4s ease; }
+        
+        .section-title { font-size: 1.5rem; margin-top: 0; margin-bottom: 25px; border-bottom: 1px solid #333; padding-bottom: 15px; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #bbb; font-size: 0.9rem; }
+        .form-control { width: 100%; padding: 14px; background: #2a2a2a; border: 1px solid #444; color: #fff; border-radius: 8px; font-family: inherit; font-size: 1rem; transition: border-color 0.3s; box-sizing: border-box; }
+        .form-control:focus { outline: none; border-color: #ff007f; }
+
+        .payment-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
+        .pm-card { background: #2a2a2a; border: 2px solid #444; border-radius: 10px; padding: 20px; text-align: center; cursor: pointer; transition: 0.3s; }
+        .pm-card.active { border-color: #ff007f; background: rgba(255,0,127,0.05); }
+        .pm-card i { font-size: 2rem; margin-bottom: 10px; color: #ff007f; }
+
+        /* Summary */
+        .summary-card { background: #1e1e1e; padding: 30px; border-radius: 12px; border: 1px solid #333; height: fit-content; position: sticky; top: 100px; }
+        .summary-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .summary-item img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
+        .summary-item-info { flex: 1; margin-left: 15px; }
+        .summary-item-title { font-weight: 600; margin-bottom: 4px; font-size: 0.95rem; }
+        .summary-item-meta { color: #888; font-size: 0.85rem; }
+        .summary-item-price { font-weight: bold; color: #ff007f; }
+
+        .totals { margin-top: 25px; padding-top: 20px; border-top: 1px solid #333; }
+        .total-row { display: flex; justify-content: space-between; margin-bottom: 10px; color: #bbb; font-size: 0.95rem; }
+        .total-row.grand-total { font-size: 1.4rem; color: #fff; font-weight: bold; margin-top: 15px; padding-top: 15px; border-top: 1px solid #333; }
+        .text-pink { color: #ff007f !important; }
+
+        /* Coupons */
+        .coupon-box { display: flex; gap: 10px; margin-top: 25px; }
+        .coupon-box input { flex: 1; padding: 12px; background: #2a2a2a; border: 1px solid #444; color: #fff; border-radius: 8px; text-transform: uppercase; }
+        .btn-apply { background: #333; color: #fff; border: none; padding: 0 20px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-apply:hover { background: #444; }
+        #couponMsg { font-size: 0.85rem; margin-top: 8px; display: none; }
+
+        .btn-main { width: 100%; padding: 16px; background: #ff007f; color: #fff; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s; text-transform: uppercase; margin-top: 20px; }
+        .btn-main:hover { background: #e60073; transform: translateY(-2px); }
+        .btn-main:disabled { background: #555; cursor: not-allowed; transform: none; }
+
+        .btn-back { background: transparent; color: #888; border: none; cursor: pointer; margin-top: 15px; font-size: 0.9rem; }
+        .btn-back:hover { color: #fff; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        @media(max-width: 900px) {
+            .checkout-wrapper { grid-template-columns: 1fr; }
+            .summary-card { position: static; }
+        }
+
+        /* Virtual Card Styles */
+        .credit-card-preview {
+            background: linear-gradient(135deg, #18181b 0%, #27272a 50%, #09090b 100%);
+            border: 1px solid #3f3f46;
+            border-radius: 16px;
+            padding: 22px 24px;
+            color: #fff;
+            max-width: 380px;
+            margin: 0 auto 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .credit-card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,45,120,0.18) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; position: relative; z-index: 2; }
+        .card-chip { width: 44px; height: 32px; background: linear-gradient(135deg, #eab308, #ca8a04); border-radius: 6px; box-shadow: inset 0 0 5px rgba(0,0,0,0.4); }
+        .card-brand { font-size: 1.4rem; font-weight: 900; color: #ff007f; letter-spacing: 1px; display: flex; align-items: center; gap: 6px; }
+        .card-number-display { font-family: 'Courier New', monospace; font-size: 1.25rem; letter-spacing: 2.5px; margin-bottom: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.8); position: relative; z-index: 2; font-weight: bold; }
+        .card-bottom { display: flex; justify-content: space-between; align-items: flex-end; font-size: 0.8rem; text-transform: uppercase; position: relative; z-index: 2; }
+        .card-holder-label, .card-exp-label { color: #a1a1aa; font-size: 0.65rem; margin-bottom: 3px; font-weight: 600; }
+        .card-holder-val { font-weight: 700; letter-spacing: 1px; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
+        .card-exp-val { font-weight: 700; font-family: 'Courier New', monospace; font-size: 0.95rem; }
+
+        /* Sandbox Box */
+        .sandbox-box {
+            background: rgba(234, 179, 8, 0.08);
+            border: 1px dashed #eab308;
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .sandbox-quick-btn {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #ddd;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+        .sandbox-quick-btn:hover { border-color: #ff007f; color: #fff; background: #3f3f46; }
+        .sandbox-quick-btn.danger:hover { border-color: #ef4444; color: #ef4444; }
+
+        /* Gateway simulator overlay */
+        .gateway-status-badge {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid #10b981;
+            color: #10b981;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+        }
+    </style>
+  <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <nav class="navbar" style="background: #121212; padding: 15px 30px; border-bottom: 1px solid #333; position: sticky; top:0; z-index: 100;">
+        <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+            <div class="logo"><h1 style="margin:0; font-size: 1.5rem;">El Clóset de <span class="text-pink">Nicky</span></h1></div>
+            <a href="index.html" style="color: #fff; text-decoration: none; font-weight: bold;"><i class="fas fa-arrow-left"></i> Volver a tienda</a>
+        </div>
+    </nav>
+
+    <div class="checkout-wrapper">
+        <div class="checkout-main">
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="step active" id="stepIndicator1">
+                    <div class="circle">1</div>
+                    Datos de Envío
+                </div>
+                <div class="step" id="stepIndicator2">
+                    <div class="circle">2</div>
+                    Pago
+                </div>
+                <div class="step" id="stepIndicator3">
+                    <div class="circle">3</div>
+                    Confirmación
+                </div>
+            </div>
+
+            <!-- Paso 1: Envío -->
+            <div class="checkout-section active" id="step1">
+                <h2 class="section-title">Información de Envío</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre Completo *</label>
+                        <input type="text" id="nombre" class="form-control" placeholder="Ej. Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono / WhatsApp *</label>
+                        <input type="tel" id="telefono" class="form-control" placeholder="Ej. 6000-0000" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico *</label>
+                    <input type="email" id="correo" class="form-control" placeholder="tucorreo@ejemplo.com" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Provincia / Región *</label>
+                        <select id="provincia" class="form-control" onchange="actualizarMetodosEnvioPorProvincia()" required>
+                            <option value="Panamá" selected>Panamá (Ciudad Capital y Alrededores)</option>
+                            <option value="Panamá Oeste">Panamá Oeste (Arraiján / La Chorrera / Capira)</option>
+                            <option value="Colón">Colón</option>
+                            <option value="Chiriquí">Chiriquí (David / Boquete / Tierras Altas)</option>
+                            <option value="Coclé">Coclé (Penonomé / Aguadulce / Antón)</option>
+                            <option value="Herrera y Los Santos">Herrera y Los Santos (Azuero)</option>
+                            <option value="Veraguas">Veraguas (Santiago)</option>
+                            <option value="Bocas del Toro">Bocas del Toro</option>
+                            <option value="Darién">Darién</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <label style="margin-bottom:0;">Método de Envío *</label>
+                            <span style="font-size:0.75rem; color:#ff007f; font-weight:600;"><i class="fas fa-calculator"></i> Calculado en vivo</span>
+                        </div>
+                        <select id="metodoEnvio" class="form-control" onchange="calculateTotals()" required>
+                            <option value="3.50">⚡ Mensajería Express Ciudad ($3.50)</option>
+                            <option value="0.00">🚇 Entrega en Estación del Metro (Gratis)</option>
+                            <option value="5.00">🚀 Mensajería VIP Mismo Día ($5.00)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Dirección Exacta (Calle, Edificio/Casa, Referencias) *</label>
+                    <textarea id="direccion" class="form-control" rows="3" placeholder="Ej. Calle 50, PH Tower, Piso 12, Apto 12B. Cerca del Parque..." required></textarea>
+                </div>
+                <button class="btn-main" onclick="goToStep(2)">Continuar al Pago →</button>
+            </div>
+
+            <!-- Paso 2: Pago -->
+            <div class="checkout-section" id="step2">
+                <h2 class="section-title">Método de Pago</h2>
+                <div class="payment-methods">
+                    <div class="pm-card active" onclick="selectPayment('tarjeta')" id="pm-tarjeta">
+                        <i class="fas fa-credit-card"></i>
+                        <div>Tarjeta (Sandbox)</div>
+                    </div>
+                    <div class="pm-card" onclick="selectPayment('yappy')" id="pm-yappy">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div>Yappy</div>
+                    </div>
+                    <div class="pm-card" onclick="selectPayment('efectivo')" id="pm-efectivo">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <div>Efectivo</div>
+                    </div>
+                </div>
+
+                <div id="form-tarjeta">
+                    <!-- Banner Sandbox -->
+                    <div class="sandbox-box">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+                            <span style="color:#eab308; font-weight:700; font-size:0.85rem;"><i class="fas fa-flask"></i> PASARELA EN MODO SANDBOX</span>
+                            <span class="gateway-status-badge"><i class="fas fa-shield-halved"></i> Stripe Test Gateway</span>
+                        </div>
+                        <p style="font-size:0.75rem; color:#bbb; margin:0 0 10px 0;">Autocompleta con 1 clic para simular cobros reales sin usar dinero real:</p>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" class="sandbox-quick-btn" onclick="llenarTarjetaSandbox('visa')"><i class="fab fa-cc-visa" style="color:#60a5fa;"></i> Visa Aprobada</button>
+                            <button type="button" class="sandbox-quick-btn" onclick="llenarTarjetaSandbox('mastercard')"><i class="fab fa-cc-mastercard" style="color:#f87171;"></i> Mastercard Aprobada</button>
+                            <button type="button" class="sandbox-quick-btn danger" onclick="llenarTarjetaSandbox('declined')"><i class="fas fa-ban" style="color:#ef4444;"></i> Simular Fondos Insuficientes</button>
+                        </div>
+                    </div>
+
+                    <!-- Holographic Virtual Card Preview -->
+                    <div class="credit-card-preview" id="cardPreview">
+                        <div class="card-top">
+                            <div class="card-chip"></div>
+                            <div class="card-brand" id="cardBrandText"><i class="fab fa-cc-visa"></i> VISA</div>
+                        </div>
+                        <div class="card-number-display" id="cardNumberPreview">•••• •••• •••• ••••</div>
+                        <div class="card-bottom">
+                            <div>
+                                <div class="card-holder-label">TITULAR DE LA TARJETA</div>
+                                <div class="card-holder-val" id="cardHolderPreview">NOMBRE DEL CLIENTE</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div class="card-exp-label">VENCE</div>
+                                <div class="card-exp-val" id="cardExpPreview">MM/AA</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Número de Tarjeta *</label>
+                        <div style="position:relative;">
+                            <input type="text" id="cc_number" class="form-control" placeholder="4242 4242 4242 4242" maxlength="19" oninput="onCardNumberInput(this)">
+                            <span id="cc_icon" style="position:absolute; right:15px; top:50%; transform:translateY(-50%); font-size:1.3rem; color:#ff007f;">
+                                <i class="fas fa-credit-card"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nombre del Titular *</label>
+                        <input type="text" id="cc_name" class="form-control" placeholder="Como aparece en la tarjeta" oninput="onCardNameInput(this)">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Fecha Vencimiento (MM/AA) *</label>
+                            <input type="text" id="cc_exp" class="form-control" placeholder="12/28" maxlength="5" oninput="onCardExpInput(this)">
+                        </div>
+                        <div class="form-group">
+                            <label>Código de Seguridad (CVV) *</label>
+                            <input type="password" id="cc_cvv" class="form-control" placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+
+                    <div style="font-size:0.8rem; color:#888; display:flex; align-items:center; gap:8px;">
+                        <i class="fas fa-lock" style="color:#10b981;"></i> Transacción encriptada con cifrado bancario SHA-256 bits.
+                    </div>
+                </div>
+                
+                <div id="form-yappy" style="display: none; padding: 25px; background: rgba(0,180,216,0.1); border-radius: 12px; border: 1px solid #00b4d8; text-align: center;">
+                    <h3 style="color: #00b4d8; margin-top:0;">@ElClosetDeNicky</h3>
+                    <p style="font-size: 0.95rem; color: #ccc;">Busca en el directorio de Yappy y realiza el pago. Verificaremos el comprobante.</p>
+                </div>
+
+                <div id="form-efectivo" style="display: none; padding: 25px; background: rgba(74,222,128,0.1); border-radius: 12px; border: 1px solid #4ade80; text-align: center;">
+                    <h3 style="color: #4ade80; margin-top:0;">Pago Contra Entrega</h3>
+                    <p style="font-size: 0.95rem; color: #ccc;">Solo válido para entregas en estaciones de Metro y mensajería local en Ciudad de Panamá.</p>
+                </div>
+
+                <div class="form-row" style="margin-top: 30px;">
+                    <button class="btn-back" onclick="goToStep(1)"><i class="fas fa-arrow-left"></i> Volver a Envío</button>
+                    <button class="btn-main" style="margin-top:0;" id="btnSubmit" onclick="procesarPedido()">Completar Pedido <i class="fas fa-lock"></i></button>
+                </div>
+            </div>
+            
+            <!-- Paso 3: Éxito -->
+            <div class="checkout-section" id="step3" style="text-align: center; padding: 60px 20px;">
+                <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #ff007f, #8b5cf6); color: white; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 20px; box-shadow:0 0 25px rgba(255,0,127,0.4);">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2 style="font-size: 2rem; margin-bottom: 10px;">¡Gracias por tu compra!</h2>
+                <p style="color: #aaa; margin-bottom: 30px;">Tu pedido ha sido recibido y verificado con éxito. Puedes descargar tu factura o rastrear el estado del paquete en tiempo real.</p>
+                
+                <div style="background: #2a2a2a; padding: 25px; border-radius: 12px; max-width: 440px; margin: 0 auto 30px; text-align: left; border:1px solid #333;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                        <span style="color:#888;">Número de orden:</span>
+                        <strong id="successOrderId" style="color:#fff; font-family:monospace; font-size:1.1rem;">#---</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                        <span style="color:#888;">Total pagado:</span>
+                        <strong id="successTotal" class="text-pink" style="font-size:1.1rem;">---</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color:#888;">Estado inicial:</span>
+                        <span style="color:#10b981; font-weight:700;"><i class="fas fa-circle-check"></i> Recibido y En Cola</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a id="btnRastrearFactura" href="seguimiento.php" class="btn-main" style="display: inline-block; width: auto; padding: 15px 30px; text-decoration: none; background: linear-gradient(135deg, #8b5cf6, #6366f1);"><i class="fas fa-truck-fast"></i> Rastrear Pedido en Vivo</a>
+                    <a id="btnDescargarFactura" href="#" target="_blank" class="btn-main" style="display: inline-block; width: auto; padding: 15px 30px; text-decoration: none; background: #ff007f;"><i class="fas fa-file-invoice"></i> Descargar Factura PDF</a>
+                    <a href="index.html" class="btn-main" style="display: inline-block; width: auto; padding: 15px 30px; text-decoration: none; background: #333;">Volver a la Tienda</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="summary-card" id="summaryCard">
+            <h3 style="margin-top: 0; border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 20px;">Resumen del Pedido</h3>
+            
+            <div id="cartItemsContainer" style="max-height: 300px; overflow-y: auto; padding-right: 10px; margin-bottom: 20px;">
+                <!-- JS Fills this -->
+            </div>
+
+            <div class="coupon-box">
+                <input type="text" id="couponCode" placeholder="Código de descuento">
+                <button class="btn-apply" onclick="applyCoupon()">Aplicar</button>
+            </div>
+            <div id="couponMsg"></div>
+
+            <div class="totals">
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <span id="txtSubtotal">$0.00</span>
+                </div>
+                <div class="total-row">
+                    <span>Descuento <span id="txtCouponCode" class="text-pink"></span></span>
+                    <span id="txtDiscount">-$0.00</span>
+                </div>
+                <div class="total-row">
+                    <span>Envío</span>
+                    <span id="txtShipping">$0.00</span>
+                </div>
+                <div class="total-row">
+                    <span>ITBMS (7%)</span>
+                    <span id="txtTax">$0.00</span>
+                </div>
+                <div class="total-row grand-total">
+                    <span>Total Final</span>
+                    <span id="txtTotal" class="text-pink">$0.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('nicky_cart') || '[]');
+        let currentStep = 1;
+        let selectedPayment = 'tarjeta';
+        
+        let orderSubtotal = 0;
+        let orderDiscount = 0;
+        let orderShipping = 0;
+        let orderTax = 0;
+        let orderTotal = 0;
+        let appliedCoupon = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if(cart.length === 0) {
+                document.getElementById('cartItemsContainer').innerHTML = '<p style="color:#888; text-align:center;">Tu carrito está vacío.</p>';
+                document.querySelector('.checkout-main').style.opacity = '0.5';
+                document.querySelector('.checkout-main').style.pointerEvents = 'none';
+            } else {
+                renderCartItems();
+                actualizarMetodosEnvioPorProvincia();
+            }
+        });
+
+        function renderCartItems() {
+            const container = document.getElementById('cartItemsContainer');
+            container.innerHTML = cart.map(item => `
+                <div class="summary-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="summary-item-info">
+                        <div class="summary-item-title">${item.name}</div>
+                        <div class="summary-item-meta">Talla: ${item.selectedSize} | Cant: ${item.qty}</div>
+                        <div class="summary-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function actualizarMetodosEnvioPorProvincia() {
+            const prov = document.getElementById('provincia').value;
+            const select = document.getElementById('metodoEnvio');
+            if (!select) return;
+
+            if (prov === 'Panamá') {
+                select.innerHTML = `
+                    <option value="3.50">⚡ Mensajería Express Ciudad ($3.50)</option>
+                    <option value="0.00">🚇 Entrega en Estación del Metro (Gratis - $0.00)</option>
+                    <option value="5.00">🚀 Mensajería VIP Mismo Día ($5.00)</option>
+                `;
+            } else if (prov === 'Panamá Oeste') {
+                select.innerHTML = `
+                    <option value="4.50">🛵 Mensajería Express Panamá Oeste ($4.50)</option>
+                    <option value="5.50">📦 Uno Express Sucursal Arraiján/Chorrera ($5.50)</option>
+                `;
+            } else if (prov === 'Bocas del Toro' || prov === 'Darién') {
+                select.innerHTML = `
+                    <option value="8.00">✈️ Flete Especial Aéreo / Marítimo ($8.00)</option>
+                    <option value="7.00">🚛 Flete Terrestre Uno Express ($7.00)</option>
+                `;
+            } else {
+                // Interior (Chiriquí, Colón, Coclé, Azuero, Veraguas)
+                select.innerHTML = `
+                    <option value="6.50">🚛 Flete Uno Express / Transportes Ferguson ($6.50)</option>
+                    <option value="7.50">📦 Envío Directo a Domicilio Interior ($7.50)</option>
+                `;
+            }
+            calculateTotals();
+        }
+
+        function calculateTotals() {
+            orderSubtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            
+            // Re-apply coupon if exists
+            if (appliedCoupon) {
+                if (appliedCoupon.tipo === 'porcentaje') {
+                    orderDiscount = orderSubtotal * (appliedCoupon.valor / 100);
+                } else if (appliedCoupon.tipo === 'monto_fijo') {
+                    orderDiscount = appliedCoupon.valor;
+                } else if (appliedCoupon.tipo === 'envio_gratis') {
+                    orderDiscount = 0;
+                    const optEnvio = document.getElementById('metodoEnvio');
+                    if (optEnvio) optEnvio.value = "0.00";
+                }
+            } else {
+                orderDiscount = 0;
+            }
+
+            const subtotalAfterDiscount = Math.max(0, orderSubtotal - orderDiscount);
+            
+            // Tax 7% ITBMS
+            orderTax = subtotalAfterDiscount * 0.07;
+            
+            // Shipping
+            if (appliedCoupon && appliedCoupon.tipo === 'envio_gratis') {
+                orderShipping = 0;
+            } else {
+                const envioEl = document.getElementById('metodoEnvio');
+                orderShipping = envioEl ? parseFloat(envioEl.value || 0) : 0;
+            }
+
+            orderTotal = subtotalAfterDiscount + orderTax + orderShipping;
+
+            // Update UI
+            document.getElementById('txtSubtotal').textContent = `$${orderSubtotal.toFixed(2)}`;
+            document.getElementById('txtDiscount').textContent = `-$${orderDiscount.toFixed(2)}`;
+            document.getElementById('txtShipping').textContent = `$${orderShipping.toFixed(2)}`;
+            document.getElementById('txtTax').textContent = `$${orderTax.toFixed(2)}`;
+            document.getElementById('txtTotal').textContent = `$${orderTotal.toFixed(2)}`;
+        }
+
+        async function applyCoupon() {
+            const code = document.getElementById('couponCode').value.trim();
+            const msg = document.getElementById('couponMsg');
+            if(!code) return;
+
+            try {
+                const res = await fetch('api_cupones.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ codigo: code })
+                });
+                const data = await res.json();
+                
+                if(data.success) {
+                    appliedCoupon = data.cupon;
+                    msg.style.display = 'block';
+                    msg.style.color = '#4ade80';
+                    msg.textContent = data.message;
+                    document.getElementById('txtCouponCode').textContent = `(${appliedCoupon.codigo})`;
+                    calculateTotals();
+                } else {
+                    appliedCoupon = null;
+                    msg.style.display = 'block';
+                    msg.style.color = '#ef4444';
+                    msg.textContent = data.message;
+                    document.getElementById('txtCouponCode').textContent = '';
+                    calculateTotals();
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function goToStep(step) {
+            if (step === 2) {
+                // Validate step 1
+                const reqs = ['nombre', 'telefono', 'correo', 'provincia', 'metodoEnvio', 'direccion'];
+                for(let id of reqs) {
+                    const el = document.getElementById(id);
+                    if(!el || !el.value) {
+                        alert('Por favor, completa todos los campos requeridos (*).');
+                        return;
+                    }
+                }
+                document.getElementById('stepIndicator1').classList.add('completed');
+
+                // Sincronizar titular de la tarjeta con nombre si está vacío
+                const clientName = document.getElementById('nombre').value.trim();
+                const ccNameEl = document.getElementById('cc_name');
+                if (clientName && ccNameEl && !ccNameEl.value) {
+                    ccNameEl.value = clientName;
+                    onCardNameInput(ccNameEl);
+                }
+            }
+
+            document.querySelectorAll('.checkout-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+            
+            document.querySelectorAll('.step').forEach((el, idx) => {
+                if (idx + 1 === step) el.classList.add('active');
+                else el.classList.remove('active');
+            });
+
+            if (step === 3) {
+                document.getElementById('stepIndicator2').classList.add('completed');
+                document.getElementById('summaryCard').style.display = 'none';
+                document.querySelector('.checkout-wrapper').style.gridTemplateColumns = '1fr';
+            }
+        }
+
+        function selectPayment(method) {
+            selectedPayment = method;
+            document.querySelectorAll('.pm-card').forEach(el => el.classList.remove('active'));
+            document.getElementById('pm-' + method).classList.add('active');
+
+            document.getElementById('form-tarjeta').style.display = method === 'tarjeta' ? 'block' : 'none';
+            document.getElementById('form-yappy').style.display = method === 'yappy' ? 'block' : 'none';
+            document.getElementById('form-efectivo').style.display = method === 'efectivo' ? 'block' : 'none';
+        }
+
+        // Lógica de Tarjeta Interactiva y Sandbox
+        function onCardNumberInput(input) {
+            let val = input.value.replace(/\D/g, '').substring(0, 16);
+            let formatted = val.match(/.{1,4}/g)?.join(' ') || val;
+            input.value = formatted;
+
+            const display = document.getElementById('cardNumberPreview');
+            if (display) display.textContent = formatted || '•••• •••• •••• ••••';
+
+            const brandEl = document.getElementById('cardBrandText');
+            const iconEl = document.getElementById('cc_icon');
+            if (val.startsWith('4')) {
+                if (brandEl) brandEl.innerHTML = '<i class="fab fa-cc-visa" style="color:#60a5fa;"></i> VISA';
+                if (iconEl) iconEl.innerHTML = '<i class="fab fa-cc-visa" style="color:#60a5fa;"></i>';
+            } else if (val.startsWith('5')) {
+                if (brandEl) brandEl.innerHTML = '<i class="fab fa-cc-mastercard" style="color:#f87171;"></i> MASTERCARD';
+                if (iconEl) iconEl.innerHTML = '<i class="fab fa-cc-mastercard" style="color:#f87171;"></i>';
+            } else {
+                if (brandEl) brandEl.innerHTML = '<i class="fas fa-credit-card"></i> CARD';
+                if (iconEl) iconEl.innerHTML = '<i class="fas fa-credit-card"></i>';
+            }
+        }
+
+        function onCardNameInput(input) {
+            const val = input.value.trim().toUpperCase();
+            const holder = document.getElementById('cardHolderPreview');
+            if (holder) holder.textContent = val || 'NOMBRE DEL CLIENTE';
+        }
+
+        function onCardExpInput(input) {
+            let val = input.value.replace(/\D/g, '').substring(0, 4);
+            if (val.length >= 2) {
+                val = val.substring(0, 2) + '/' + val.substring(2);
+            }
+            input.value = val;
+            const exp = document.getElementById('cardExpPreview');
+            if (exp) exp.textContent = val || 'MM/AA';
+        }
+
+        function llenarTarjetaSandbox(tipo) {
+            const num = document.getElementById('cc_number');
+            const name = document.getElementById('cc_name');
+            const exp = document.getElementById('cc_exp');
+            const cvv = document.getElementById('cc_cvv');
+
+            const clientName = document.getElementById('nombre').value.trim() || 'NICOLAS VANEGAS';
+
+            if (tipo === 'visa') {
+                num.value = '4242 4242 4242 4242';
+                name.value = clientName;
+                exp.value = '12/28';
+                cvv.value = '123';
+            } else if (tipo === 'mastercard') {
+                num.value = '5555 5555 5555 4444';
+                name.value = clientName;
+                exp.value = '10/27';
+                cvv.value = '456';
+            } else if (tipo === 'declined') {
+                num.value = '4000 0000 0000 0002';
+                name.value = clientName;
+                exp.value = '08/26';
+                cvv.value = '999';
+            }
+            onCardNumberInput(num);
+            onCardNameInput(name);
+            onCardExpInput(exp);
+        }
+
+        async function procesarPedido() {
+            const btn = document.getElementById('btnSubmit');
+
+            // Validar tarjeta si es el método elegido
+            if (selectedPayment === 'tarjeta') {
+                const ccNum = document.getElementById('cc_number').value.replace(/\s+/g, '');
+                const ccExp = document.getElementById('cc_exp').value.trim();
+                const ccCvv = document.getElementById('cc_cvv').value.trim();
+                
+                if (ccNum.length < 15 || !ccExp.includes('/') || ccCvv.length < 3) {
+                    alert('Por favor verifica los datos de tu tarjeta (número de 16 dígitos, fecha MM/AA y código CVV).');
+                    return;
+                }
+
+                // Simular rechazo de fondos si es la tarjeta de prueba de error
+                if (ccNum === '4000000000000002') {
+                    btn.disabled = true;
+                    btn.innerHTML = 'Conectando con pasarela Stripe Sandbox... <i class="fas fa-spinner fa-spin"></i>';
+                    setTimeout(() => {
+                        alert('❌ Transacción Rechazada por el Banco:\nFondos insuficientes en la tarjeta de prueba.\nCódigo de error Stripe Sandbox: [card_declined_insufficient_funds].');
+                        btn.disabled = false;
+                        btn.innerHTML = 'Completar Pedido <i class="fas fa-lock"></i>';
+                    }, 1200);
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.innerHTML = 'Verificando con Stripe Sandbox... <i class="fas fa-shield-alt fa-spin"></i>';
+                // Esperar un breve instante para dar feedback de pasarela real
+                await new Promise(r => setTimeout(r, 900));
+            } else {
+                btn.disabled = true;
+                btn.innerHTML = 'Procesando... <i class="fas fa-spinner fa-spin"></i>';
+            }
+
+            const payload = {
+                nombre: document.getElementById('nombre').value,
+                telefono: document.getElementById('telefono').value,
+                correo: document.getElementById('correo').value,
+                provincia: document.getElementById('provincia').value,
+                direccion: document.getElementById('direccion').value,
+                metodoEnvio: document.getElementById('metodoEnvio').options[document.getElementById('metodoEnvio').selectedIndex].text,
+                costo_envio: orderShipping,
+                metodoPago: selectedPayment,
+                cart: cart,
+                subtotal: orderSubtotal,
+                impuestos: orderTax,
+                descuento: orderDiscount,
+                codigo_cupon: appliedCoupon ? appliedCoupon.codigo : null,
+                total: orderTotal
+            };
+
+            try {
+                const res = await fetch('../includes/procesar_compra.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    document.getElementById('successOrderId').textContent = data.numero_pedido;
+                    document.getElementById('successTotal').textContent = `$${orderTotal.toFixed(2)}`;
+                    
+                    // Actualizar link de descarga de factura con el número de pedido real
+                    const btnFactura = document.getElementById('btnDescargarFactura');
+                    if (btnFactura) {
+                        btnFactura.href = `factura.php?orden=${encodeURIComponent(data.numero_pedido)}`;
+                    }
+
+                    // Actualizar link de rastreo en vivo
+                    const btnRastreo = document.getElementById('btnRastrearFactura');
+                    if (btnRastreo) {
+                        btnRastreo.href = `seguimiento.php?orden=${encodeURIComponent(data.numero_pedido)}`;
+                    }
+                    
+                    // Limpiar carrito
+                    localStorage.removeItem('nicky_cart');
+                    goToStep(3);
+                } else {
+                    alert('Error al procesar el pedido: ' + data.message);
+                    btn.disabled = false;
+                    btn.innerHTML = 'Completar Pedido <i class="fas fa-lock"></i>';
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Ocurrió un error de conexión.');
+                btn.disabled = false;
+                btn.innerHTML = 'Completar Pedido <i class="fas fa-lock"></i>';
+            }
+        }
+    </script>
+  <script src="chatbot.js?v=4.1"></script>
+</body>
+</html>

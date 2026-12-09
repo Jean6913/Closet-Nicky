@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accesorios - El Clóset de Nicky</title>
+    <meta name="description" content="Gorras, bolsos, relojes, gafas y más. Accesorios urbanos de las mejores marcas.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="logo"><h1>El Clóset de <span class="text-pink">Nicky</span></h1></div>
+                <div class="nav-links desktop-nav">
+                    <a href="index.html">Home</a>
+                    <a href="hombres.html">Hombre</a>
+                    <a href="mujer.html">Mujer</a>
+                    <a href="zapatillas.html">Zapatillas</a>
+                    <a href="accesorios.html" class="active">Accesorios</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div class="nav-icons">
+                    <a href="carrito.html" class="icon-btn cart-btn" style="text-decoration:none; position:relative;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="section" style="margin-top:80px; text-align:center; background:#111; padding:60px 0;">
+        <div class="container">
+            <p class="section-label">Details</p>
+            <h1 style="font-size:3rem; text-transform:uppercase; letter-spacing:4px;">Accesorios <span class="text-pink">Urbanos</span></h1>
+            <p style="color:#888;">El detalle que completa tu look</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Todos los <span class="text-pink">Accesorios</span></h2>
+            </div>
+            <div class="products-grid" id="categoryProductsGrid">
+                <div style="grid-column:1/-1; text-align:center; padding:60px; color:#888;">
+                    <i class="fas fa-spinner fa-spin" style="font-size:2rem;"></i>
+                    <p style="margin-top:16px;">Cargando productos...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container"><div class="footer-bottom"><p>&copy; 2026 El Clóset de Nicky. Todos los derechos reservados.</p></div></div>
+    </footer>
+    <script src="script.js"></script>
+  <script src="chatbot.js?v=4.1"></script>
+</body>
+</html>

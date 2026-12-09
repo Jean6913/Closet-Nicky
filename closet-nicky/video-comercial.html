@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>El Clóset de Nicky – Comercial</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=Inter:wght@200;300;400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --pink:#ff2d78;
+  --pink-l:#ff6a9a;
+  --glow:rgba(255,45,120,0.6);
+  --bg:#0a0a0a;
+  --white:#f0f0f0;
+}
+
+html,body{
+  width:100%;height:100%;
+  background:#050505;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+
+/* ─────────────────────────────
+   STAGE  9:16  (390×693)
+───────────────────────────── */
+#stage{
+  position:relative;
+  width:390px;height:693px;
+  overflow:hidden;
+  background:var(--bg);
+  isolation:isolate;
+}
+
+/* ═══════════════════════════════════════════
+   HOOK   0 → 4 s
+   FÓRMULA: Problema → Promesa → Dato numérico
+═══════════════════════════════════════════ */
+#hook{
+  position:absolute;inset:0;z-index:90;
+  background:#000;
+  display:grid;place-items:center;
+  animation:hook-exit 1.2s 3.5s forwards;
+}
+@keyframes hook-exit{to{opacity:0;pointer-events:none;}}
+
+/* fondo radial pulsante */
+#hook::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 55%,
+    rgba(255,45,120,.25) 0%, transparent 70%);
+  animation:bg-pulse 1s ease-in-out infinite alternate;
+}
+@keyframes bg-pulse{to{opacity:.4;}}
+
+/* ── PROBLEMA ── */
+.h-problem{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:100%;
+  text-align:center;
+  padding:0 1rem;
+  z-index:2;
+  animation:prob-anim 3.5s forwards;
+}
+@keyframes prob-anim{
+  0%  {opacity:0;transform:translate(-50%,-50%) scale(1.6);}
+  8%  {opacity:1;transform:translate(-50%,-50%) scale(1);}
+  58% {opacity:1;transform:translate(-50%,-50%) scale(1);}
+  72% {opacity:0;transform:translate(-50%,-50%) scale(.88);}
+  100%{opacity:0;}
+}
+.h-p1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;font-style:italic;
+  font-size:4.6rem;line-height:.9;
+  text-transform:uppercase;
+  color:var(--white);
+  letter-spacing:-.02em;
+}
+.h-p1 .accent{
+  color:var(--pink);
+  text-shadow:0 0 30px var(--glow);
+  display:block;
+}
+.h-p1 .small-word{
+  font-size:2.4rem;
+  color:rgba(240,240,240,.55);
+  font-style:normal;
+}
+
+/* ── PROMESA ── */
+.h-promise{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:100%;
+  text-align:center;
+  padding:0 1.2rem;
+  z-index:2;
+  animation:prom-anim 3.5s forwards;
+}
+@keyframes prom-anim{
+  0%,52%{opacity:0;transform:translate(-50%,-50%) translateY(30px);}
+  68%   {opacity:1;transform:translate(-50%,-50%) translateY(0);}
+  90%   {opacity:1;}
+  100%  {opacity:0;}
+}
+.h-pr1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;font-size:2.9rem;
+  text-transform:uppercase;line-height:1;
+  color:var(--white);letter-spacing:.02em;
+}
+.h-pr1 span{color:var(--pink);text-shadow:0 0 20px var(--glow);}
+
+/* ── DATO NUMÉRICO ── */
+.h-number{
+  position:absolute;
+  bottom:3rem;left:0;right:0;
+  text-align:center;z-index:2;
+  animation:num-anim 3.5s forwards;
+}
+@keyframes num-anim{
+  0%,55%{opacity:0;transform:translateY(10px);}
+  70%   {opacity:1;transform:translateY(0);}
+  90%   {opacity:1;}
+  100%  {opacity:0;}
+}
+.h-number span{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.78rem;letter-spacing:.3em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.4);
+}
+.h-number strong{color:var(--pink);font-weight:700;}
+
+/* Línea divisora animada */
+.h-divider{
+  position:absolute;
+  top:50%;left:50%;
+  width:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--pink),transparent);
+  border-radius:2px;
+  box-shadow:0 0 12px var(--glow);
+  z-index:2;
+  animation:div-grow 3.5s forwards;
+}
+@keyframes div-grow{
+  0%,45%{width:0;opacity:0;transform:translate(-50%,-50%);}
+  60%   {width:120px;opacity:1;transform:translate(-50%,-50%);}
+  90%   {width:120px;opacity:1;}
+  100%  {width:0;opacity:0;}
+}
+
+/* ═══════════════════════════════════════════
+   ESCENAS — base compartida
+═══════════════════════════════════════════ */
+.scene{
+  position:absolute;inset:0;
+  opacity:0;overflow:hidden;
+}
+.sbg{
+  position:absolute;
+  width:120%;height:120%;
+  left:-10%;top:-10%;
+  object-fit:cover;object-position:center;
+}
+.ov{
+  position:absolute;inset:0;z-index:2;
+  background:linear-gradient(180deg,
+    rgba(10,10,10,.12) 0%,
+    rgba(10,10,10,.0)  35%,
+    rgba(10,10,10,.6)  68%,
+    rgba(10,10,10,.97) 100%);
+}
+
+/* SCENE 1  4.7 → 12 s  (zoom 7.3s) */
+#s1{animation:sc-fade 7.3s 4.7s forwards;}
+#s1 .sbg{animation:s1-zoom 7.3s 4.7s cubic-bezier(.25,0,.5,1) forwards;}
+@keyframes s1-zoom{
+  from{transform:scale(1.0); filter:brightness(.5);}
+  to  {transform:scale(1.28);filter:brightness(.8);}
+}
+
+/* SCENE 2  12 → 26 s  (pan 14s) */
+#s2{animation:sc-fade 14s 12s forwards;}
+#s2 .sbg{width:210%;height:120%;left:-10%;filter:brightness(.72) saturate(1.2);animation:s2-pan 14s 12s ease-in-out forwards;}
+@keyframes s2-pan{from{transform:translateX(0);}to{transform:translateX(-40%);}}
+
+/* SCENE 3  26 → 39 s  (track 13s) */
+#s3{animation:sc-fade 13s 26s forwards;}
+#s3 .sbg{filter:brightness(.65) contrast(1.1);animation:s3-track 13s 26s ease-in-out forwards;}
+@keyframes s3-track{
+  from{transform:scale(1.15) translateY(6%);}
+  to  {transform:scale(1.02) translateY(-4%);}
+}
+
+/* SCENE 4  39 → 49 s  (slow-pan 10s) */
+#s4{animation:sc-fade 10s 39s forwards;}
+#s4 .sbg{filter:brightness(.48) saturate(.7);animation:s4-slow 10s 39s ease-in-out forwards;}
+@keyframes s4-slow{
+  from{transform:scale(1.12) translateX(-5%);}
+  to  {transform:scale(1.0)  translateX(5%);}
+}
+
+/* Fade compartido — 15% fade-in, 12% fade-out = suave */
+@keyframes sc-fade{
+  0%   {opacity:0;}
+  15%  {opacity:1;}
+  88%  {opacity:1;}
+  100% {opacity:0;}
+}
+
+/* ═══════════════════════════════════════════
+   CAPTIONS  (text overlays)
+═══════════════════════════════════════════ */
+.caption{
+  position:absolute;inset:0;z-index:20;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 1.5rem 2.8rem;
+  opacity:0;
+}
+.c-eyebrow{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.7rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--pink);
+  margin-bottom:.35rem;
+}
+.c-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;font-size:2.4rem;
+  text-transform:uppercase;
+  color:var(--white);line-height:1;
+  letter-spacing:.01em;
+}
+.c-title em{font-style:normal;color:var(--pink);text-shadow:0 0 16px var(--glow);}
+.c-body{
+  font-family:'Inter',sans-serif;
+  font-weight:300;font-size:.78rem;
+  color:rgba(240,240,240,.65);line-height:1.7;
+  margin-top:.55rem;max-width:280px;
+}
+.pbar{
+  width:38px;height:3px;
+  background:linear-gradient(90deg,var(--pink),var(--pink-l));
+  border-radius:2px;margin-bottom:.6rem;
+  box-shadow:0 0 12px var(--glow);
+}
+
+#cap1{animation:cap-fly 7.3s  4.7s forwards;}
+#cap2{animation:cap-fly 14s   12s  forwards;}
+#cap3{animation:cap-fly 13s   26s  forwards;}
+#cap4{animation:cap-fly 10s   39s  forwards;}
+@keyframes cap-fly{
+  0%   {opacity:0;transform:translateY(28px);}
+  20%  {opacity:1;transform:translateY(0);}
+  82%  {opacity:1;transform:translateY(0);}
+  100% {opacity:0;transform:translateY(-10px);}
+}
+
+/* ═══════════════════════════════════════════
+   NEON SIGN  Scene 4
+═══════════════════════════════════════════ */
+#s4::before{
+  content:'';position:absolute;inset:0;z-index:5;
+  background:radial-gradient(ellipse 70% 55% at 50% 40%,
+    rgba(255,45,120,.22) 0%,transparent 65%);
+  animation:neon-bg-pulse 2.5s 39s ease-in-out infinite;
+}
+@keyframes neon-bg-pulse{0%,100%{opacity:.5;}50%{opacity:1;}}
+
+.neon-wrap{
+  position:absolute;top:45%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:15;text-align:center;
+  opacity:0;animation:neon-in 10s 39s forwards;
+}
+@keyframes neon-in{
+  0%  {opacity:0;transform:translate(-50%,-50%) scale(.85);}
+  15% {opacity:1;transform:translate(-50%,-50%) scale(1);}
+  85% {opacity:1;}
+  100%{opacity:0;}
+}
+.neon-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;font-size:3rem;
+  text-transform:uppercase;letter-spacing:.07em;
+  color:#fff;line-height:1.05;
+  text-shadow:
+    0 0 7px  #fff,
+    0 0 18px var(--pink),
+    0 0 42px var(--pink),
+    0 0 90px var(--pink-l),
+    0 0 150px var(--pink-l);
+}
+.neon-sub{
+  font-family:'Inter',sans-serif;font-weight:200;
+  font-size:.82rem;letter-spacing:.4em;
+  text-transform:uppercase;color:rgba(255,255,255,.55);
+  margin-top:.7rem;
+  text-shadow:0 0 16px var(--glow);
+}
+
+/* ═══════════════════════════════════════════
+   UI  CHROME
+═══════════════════════════════════════════ */
+#logo-badge{
+  position:absolute;top:1.3rem;left:50%;
+  transform:translateX(-50%);
+  z-index:80;white-space:nowrap;
+  display:flex;align-items:center;gap:3px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;font-size:1rem;
+  letter-spacing:.07em;text-transform:uppercase;
+  opacity:0;animation:badge-in .6s .1s forwards;
+}
+@keyframes badge-in{to{opacity:.82;}}
+#logo-badge .lp{color:var(--pink);}
+#logo-badge .lw{color:var(--white);}
+
+/* corner brackets */
+.brk{position:absolute;width:24px;height:24px;z-index:80;opacity:.5;}
+.tl{top:.85rem;left:.85rem;border-top:2px solid var(--pink);border-left:2px solid var(--pink);}
+.tr{top:.85rem;right:.85rem;border-top:2px solid var(--pink);border-right:2px solid var(--pink);}
+.bl{bottom:.55rem;left:.85rem;border-bottom:2px solid var(--pink);border-left:2px solid var(--pink);}
+.br{bottom:.55rem;right:.85rem;border-bottom:2px solid var(--pink);border-right:2px solid var(--pink);}
+
+/* scene counter */
+.scn{
+  position:absolute;top:1.35rem;right:1.2rem;
+  z-index:80;font-family:'Barlow Condensed',sans-serif;
+  font-size:.66rem;letter-spacing:.2em;
+  color:rgba(255,255,255,.4);opacity:0;
+}
+#sc1{animation:scn-vis 7.3s  4.7s forwards;}
+#sc2{animation:scn-vis 14s   12s  forwards;}
+#sc3{animation:scn-vis 13s   26s  forwards;}
+#sc4{animation:scn-vis 10s   39s  forwards;}
+@keyframes scn-vis{0%,100%{opacity:0;}10%,90%{opacity:1;}}
+
+/* progress bar */
+.prgbar{
+  position:absolute;bottom:0;left:0;
+  height:3px;width:0%;z-index:85;
+  background:linear-gradient(90deg,var(--pink),var(--pink-l));
+  box-shadow:0 0 10px var(--glow);
+  animation:prg 49s 0s linear forwards;
+}
+@keyframes prg{from{width:0%;}to{width:100%;}}
+
+/* timer */
+#timer{
+  position:absolute;bottom:.4rem;left:50%;
+  transform:translateX(-50%);
+  z-index:85;font-family:'Barlow Condensed',sans-serif;
+  font-size:.62rem;letter-spacing:.14em;
+  color:rgba(255,255,255,.25);
+}
+
+/* ═══════════════════════════════════════════
+   END SCREEN  49 s →
+═══════════════════════════════════════════ */
+#end{
+  position:absolute;inset:0;z-index:90;
+  background:var(--bg);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1.1rem;
+  opacity:0;animation:end-in 1.2s 48.5s forwards;
+}
+@keyframes end-in{from{opacity:0;}to{opacity:1;}}
+
+.end-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 55%,
+    rgba(255,45,120,.1) 0%,transparent 70%);
+}
+.end-logo{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;font-size:3.3rem;
+  text-transform:uppercase;letter-spacing:.05em;
+  text-align:center;line-height:1;position:relative;z-index:1;
+}
+.end-logo .ep{color:var(--pink);text-shadow:0 0 35px var(--glow);}
+.end-logo .ew{color:var(--white);}
+.end-rule{width:55px;height:2px;background:linear-gradient(90deg,transparent,var(--pink),transparent);border-radius:2px;position:relative;z-index:1;}
+.end-tag{font-family:'Inter',sans-serif;font-weight:300;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(240,240,240,.4);position:relative;z-index:1;}
+.end-url{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.14em;color:var(--pink);position:relative;z-index:1;}
+
+#replay{
+  margin-top:.8rem;
+  padding:.7rem 2.2rem;border-radius:50px;
+  background:linear-gradient(135deg,var(--pink),var(--pink-l));
+  color:#fff;font-family:'Barlow Condensed',sans-serif;
+  font-size:.95rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;cursor:pointer;border:none;
+  box-shadow:0 0 24px var(--glow);
+  transition:transform .2s,box-shadow .2s;
+  position:relative;z-index:1;
+  opacity:0;animation:rbtn-in 1s 49.5s forwards;
+}
+@keyframes rbtn-in{to{opacity:1;}}
+#replay:hover{transform:scale(1.07);box-shadow:0 0 44px var(--glow);}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ── UI CHROME ── -->
+  <div id="logo-badge">
+    <span class="lp">El&nbsp;Clóset</span>&ensp;<span class="lw">de&nbsp;Nicky</span>
+  </div>
+  <div class="brk tl"></div><div class="brk tr"></div>
+  <div class="brk bl"></div><div class="brk br"></div>
+  <div class="scn" id="sc1">01 / 04</div>
+  <div class="scn" id="sc2">02 / 04</div>
+  <div class="scn" id="sc3">03 / 04</div>
+  <div class="scn" id="sc4">04 / 04</div>
+
+  <!-- ════════════════════════════════
+       HOOK   0 → 3.5 s
+       • Problema  (0 – 2.1 s)
+       • Promesa   (2.1 – 3.5 s)
+       • Dato      (2.1 – 3.5 s)
+  ════════════════════════════════ -->
+  <div id="hook">
+    <!-- PROBLEMA: texto grande 5 palabras, entra con SLAM -->
+    <div class="h-problem">
+      <p class="h-p1">
+        <span class="small-word">¿sigues</span>
+        <em>vistiéndote</em>
+        <span class="small-word">como todos?</span>
+      </p>
+    </div>
+
+    <!-- separador -->
+    <div class="h-divider"></div>
+
+    <!-- PROMESA: corta, directa, con intriga -->
+    <div class="h-promise">
+      <p class="h-pr1">Tu look<br/><span>está aquí.</span></p>
+    </div>
+
+    <!-- DATO NUMÉRICO -->
+    <div class="h-number">
+      <span><strong>+500</strong> piezas únicas · <strong>1</strong> boutique · <strong>100%</strong> tuyo</span>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SCENE 1   4 → 11 s
+       Zoom veloz · Entrada boutique
+  ════════════════════════════════ -->
+  <div class="scene" id="s1">
+    <img class="sbg"
+      src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800&h=1400&fit=crop&auto=format&q=90"
+      alt="boutique entrance"/>
+    <div class="ov"></div>
+    <div class="caption" id="cap1">
+      <div class="pbar"></div>
+      <span class="c-eyebrow">Nueva Colección</span>
+      <h1 class="c-title">Donde el<br/><em>estilo</em><br/>nace.</h1>
+      <p class="c-body">Moda urbana de alto nivel,<br/>al alcance de tu mundo.</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SCENE 2   11 → 26 s
+       Pan horizontal · Interior chic
+  ════════════════════════════════ -->
+  <div class="scene" id="s2">
+    <img class="sbg"
+      src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400&h=1000&fit=crop&auto=format&q=90"
+      alt="boutique interior"/>
+    <div class="ov"></div>
+    <div class="caption" id="cap2">
+      <div class="pbar"></div>
+      <span class="c-eyebrow">Streetwear · Premium</span>
+      <h2 class="c-title">Cada<br/><em>pieza</em>,<br/>una historia.</h2>
+      <p class="c-body">Texturas vibrantes. Accesorios únicos.<br/>Un ambiente que te define.</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SCENE 3   26 → 41 s
+       Tracking close-up · Outfit
+  ════════════════════════════════ -->
+  <div class="scene" id="s3">
+    <img class="sbg"
+      src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=1400&fit=crop&auto=format&q=90"
+      alt="outfit detail"/>
+    <div class="ov"></div>
+    <div class="caption" id="cap3">
+      <div class="pbar"></div>
+      <span class="c-eyebrow">Curated Look</span>
+      <h2 class="c-title">El detalle<br/>lo es<br/><em>todo.</em></h2>
+      <p class="c-body">Cada outfit, cuidadosamente<br/>seleccionado solo para ti.</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SCENE 4   41 → 51 s
+       Slow pan · Neon sign
+  ════════════════════════════════ -->
+  <div class="scene" id="s4">
+    <img class="sbg"
+      src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=800&h=1400&fit=crop&auto=format&q=90"
+      alt="neon boutique wall"/>
+    <div class="ov" style="background:linear-gradient(180deg,rgba(10,10,10,.45) 0%,rgba(10,10,10,.05) 35%,rgba(10,10,10,.72) 75%,rgba(10,10,10,.98) 100%);"></div>
+
+    <div class="neon-wrap">
+      <div class="neon-title">El Clóset<br/>de Nicky</div>
+      <div class="neon-sub">Fashion · Style · You</div>
+    </div>
+
+    <div class="caption" id="cap4">
+      <div class="pbar"></div>
+      <span class="c-eyebrow">Tu boutique de confianza</span>
+      <h2 class="c-title"><em>Viste</em><br/>lo que<br/>eres.</h2>
+      <p class="c-body">Encuéntranos y vive<br/>la experiencia Nicky.</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       END SCREEN   51 s →
+  ════════════════════════════════ -->
+  <div id="end">
+    <div class="end-glow"></div>
+    <div class="end-logo">
+      <div class="ep">El Clóset</div>
+      <div class="ew">de Nicky</div>
+    </div>
+    <div class="end-rule"></div>
+    <div class="end-tag">Fashion · Style · You</div>
+    <div class="end-url">elclosetdenicky.com</div>
+    <button id="replay" onclick="location.reload()">↺ &nbsp;Ver de nuevo</button>
+  </div>
+
+  <!-- PROGRESS + TIMER -->
+  <div class="prgbar"></div>
+  <div id="timer">0:00 / 0:49</div>
+</div>
+
+<script>
+/* Preload */
+['https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800&h=1400&fit=crop&auto=format&q=90',
+ 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400&h=1000&fit=crop&auto=format&q=90',
+ 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=1400&fit=crop&auto=format&q=90',
+ 'https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=800&h=1400&fit=crop&auto=format&q=90'
+].forEach(s=>{const i=new Image();i.src=s;});
+
+/* Timer */
+const t=document.getElementById('timer');
+const s0=performance.now();
+const TOTAL=49;
+(function tick(){
+  const e=Math.min((performance.now()-s0)/1000,TOTAL);
+  const m=Math.floor(e/60),sec=Math.floor(e%60);
+  t.textContent=`${m}:${sec<10?'0'+sec:sec} / 0:49`;
+  if(e<TOTAL)requestAnimationFrame(tick);
+  else t.textContent='';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Políticas y Regulaciones - El Clóset de Nicky</title>
+    <style>
+        /* CONFIGURACIÓN GLOBAL (Inspirado en el tema oscuro de la imagen) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            /* Desplazamiento suave */
+        }
+
+        body {
+            background-color: #0b0b0b;
+            /* Fondo negro profundo urbano */
+            color: #ffffff;
+            /* Texto principal blanco */
+            font-family: 'Arial Black', 'Arial', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* HEADER / BARRA DE NAVEGACIÓN (Réplica de la imagen_719acb.jpg) */
+        header {
+            background-color: #000000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1a1a1a;
+            position: fixed;
+            /* Mantiene la barra fija arriba mientras bajas */
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 22px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ff2a7a;
+            /* Color fucsia de la marca */
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-left: 20px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff2a7a;
+        }
+
+        /* CONTENEDOR PRINCIPAL DE TEXTOS */
+        main {
+            max-width: 900px;
+            margin: 120px auto 60px auto;
+            /* Margen superior para no quedar oculto bajo el header fijo */
+            padding: 0 20px;
+            font-family: 'Arial', sans-serif;
+            /* Fuente de lectura más cómoda para leyes */
+        }
+
+        /* ESTRUCTURA DE LAS SECCIONES */
+        section {
+            background-color: #121212;
+            /* Gris oscuro para las tarjetas de contenido */
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border: 1px solid #1c1c1c;
+            /* Truco clave: evita que el header tape el título al hacer el salto de ancla */
+            scroll-margin-top: 100px;
+        }
+
+        /* ESTILOS DE TÍTULOS URBANOS */
+        h1,
+        h2 {
+            font-family: 'Arial Black', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            border-left: 5px solid #ff2a7a;
+            /* Detalle rosa vertical al lado de cada título */
+            padding-left: 15px;
+        }
+
+        h2 {
+            font-size: 24px;
+        }
+
+        h3 {
+            color: #ff2a7a;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        p {
+            color: #cccccc;
+            /* Blanco difuminado para lectura descansada */
+            font-size: 15px;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+            color: #cccccc;
+        }
+
+        li {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        li strong {
+            color: #ffffff;
+        }
+
+        /* BOTÓN DE RETORNO ESTILO STREETWEAR */
+        .btn-volver {
+            display: inline-block;
+            background-color: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-volver:hover {
+            background-color: #ff2a7a;
+            border-color: #ff2a7a;
+            box-shadow: 0px 0px 15px rgba(255, 42, 122, 0.4);
+        }
+    </style>
+  <link rel="stylesheet" href="chatbot.css">
+</head>
+
+<body>
+
+    <!-- Header réplica del menú principal -->
+    <header>
+        <div class="logo">El Clóset <span>de Nicky</span></div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#politicas">Privacidad</a>
+            <a href="#ley81">Ley 81</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECCIÓN 1: POLÍTICA DE PRIVACIDAD -->
+        <section id="politicas">
+            <h2>Política de Privacidad de la Empresa</h2>
+            <p>En <strong>El Clóset de Nicky</strong>, nos tomamos muy en serio la confianza que depositas en nosotros
+                al elegir nuestra ropa y estilo. Esta Política de Privacidad describe cómo recopilamos, utilizamos y
+                protegemos la información personal en nuestra plataforma de comercio electrónico.</p>
+
+            <h3>Recopilación de Información</h3>
+            <p>Cuando realizas una compra, te registras en nuestro sitio o interactúas con soporte, recolectamos datos
+                esenciales como: tu nombre, dirección de envío, dirección de facturación, correo electrónico y número de
+                teléfono.</p>
+
+            <h3>Uso de los Datos</h3>
+            <p>Los datos se usan exclusivamente para procesar tus pedidos de streetwear, enviarte las actualizaciones de
+                tus paquetes, responder tus dudas en soporte técnico y, en caso de que lo autorices, enviarte alertas
+                sobre drop de nuevas colecciones y ofertas exclusivas.</p>
+        </section>
+
+        <!-- SECCIÓN 2: LEY 81 COMPLETAMENTE TRABAJADA -->
+        <section id="ley81">
+            <h2>Tratamiento de Datos Personales (Ley 81 de Panamá)</h2>
+            <p>En estricto cumplimiento de la <strong>Ley N° 81 de 26 de marzo de 2019</strong> sobre Protección de
+                Datos Personales de la República de Panamá y su reglamento mediante el <strong>Decreto Ejecutivo N° 285
+                    de 2021</strong>, garantizamos que los datos de nuestros usuarios serán tratados bajo rigurosos
+                estándares de seguridad técnica y confidencialidad.</p>
+
+            <h3>1. Consentimiento Expreso e Inequívoco</h3>
+            <p>Al interactuar con nuestros formularios y validar la casilla de verificación, otorgas de manera
+                voluntaria tu consentimiento para el almacenamiento seguro de tus datos personales. El responsable de la
+                base de datos es el equipo de administración de <em>El Clóset de Nicky</em>.</p>
+
+            <h3>2. Ejercicio de los Derechos ARCO</h3>
+            <p>La legislación panameña te ampara con derechos fundamentales irrenunciables sobre tu información. Puedes
+                solicitar en cualquier momento la aplicación de los siguientes derechos:</p>
+            <ul>
+                <li><strong>Acceso:</strong> Consultar detalladamente qué datos tenemos almacenados en el sistema.</li>
+                <li><strong>Rectificación:</strong> Modificar o actualizar información inexacta, incompleta o errónea.
+                </li>
+                <li><strong>Cancelación:</strong> Solicitar la eliminación total de tus registros una vez concluido el
+                    proceso legal de compra y entrega.</li>
+                <li><strong>Oposición:</strong> Negarte legítimamente al tratamiento de tus datos para fines
+                    secundarios, como campañas publicitarias.</li>
+                <li><strong>Portabilidad:</strong> Obtener una copia legible y estructurada de tus datos personales bajo
+                    solicitud.</li>
+            </ul>
+            <p>Para hacer valer cualquiera de estos derechos ante la ANTAI o nuestra administración, puedes redactar una
+                solicitud directa al correo electrónico oficial de atención de la tienda.</p>
+
+            <h3>3. Protocolos de Seguridad</h3>
+            <p>Implementamos medidas tecnológicas de cifrado y control de accesos para salvaguardar tu información
+                contra pérdidas, consultas no autorizadas, robos o alteraciones maliciosas.</p>
+
+            <center>
+                <a href="index.html" class="btn-volver">Volver a la tienda</a>
+            </center>
+        </section>
+    </main>
+
+  <script src="chatbot.js?v=4.1"></script>
+</body>
+
+</html>

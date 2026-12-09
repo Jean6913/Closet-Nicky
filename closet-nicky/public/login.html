@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - El Clóset de Nicky</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #000;
+        }
+        .login-card {
+            background-color: rgba(24, 24, 27, 0.5);
+            border: 1px solid #27272a;
+            padding: 2.5rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            max-width: 400px;
+        }
+        .input-field {
+            width: 100%;
+            background-color: #0f172a;
+            border: 1px solid #27272a;
+            padding: 0.8rem;
+            border-radius: 0.5rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            outline: none;
+        }
+        .input-field:focus { border-color: #ec4899; }
+    </style>
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-card">
+            <h2 class="section-title" style="font-size: 1.5rem; text-align: center;">Iniciar <span class="text-pink">Sesión</span></h2>
+
+            <form action="../includes/validar_login.php" method="POST" style="margin-top: 2rem;" id="loginForm">
+                <label class="hero-label">Correo Electrónico (o Usuario)</label>
+                <input type="text" name="email" id="email_input" class="input-field" required>
+                
+                <label class="hero-label">Contraseña</label>
+                <input type="password" name="password" class="input-field" required>
+                
+                <div style="text-align: right; margin-bottom: 20px;">
+                    <a href="olvide_contrasena.html" style="color: #ec4899; font-size: 0.85rem; text-decoration: none;">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%;">Ingresar con Contraseña</button>
+            </form>
+
+            <hr style="border-color: #27272a; margin: 1.5rem 0;">
+            <p style="text-align: center; color: #a1a1aa; font-size: 0.875rem; margin-bottom: 1rem;">O usa biometría</p>
+            
+            <button onclick="loginFaceID()" class="btn-primary" style="width: 100%; background-color: #8b5cf6; margin-bottom: 10px;">
+                <i class="fas fa-fingerprint"></i> Iniciar con FaceID / Huella
+            </button>
+
+            <button onclick="registrarFaceID()" class="btn-primary" style="width: 100%; background-color: #10b981; margin-bottom: 1rem;">
+                <i class="fas fa-plus"></i> Registrar FaceID a esta cuenta
+            </button>
+
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.875rem; color: #a1a1aa;">
+                ¿No tienes cuenta? <a href="registro.php" class="text-pink" style="text-decoration: none;">Regístrate</a>
+            </p>
+        </div>
+    </div>
+    
+    <script src="webauthn.js"></script>
+</body>
+</html>
